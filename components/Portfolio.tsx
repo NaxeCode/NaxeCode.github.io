@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowRight, ArrowUpRight, BookOpen, Headphones } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Headphones } from 'lucide-react';
 import { FrameComparison } from '@/components/FrameComparison';
 import { loadProjects } from '@/lib/data-loader';
 import { studies, type CaseStudy } from '@/lib/case-studies';
@@ -18,7 +18,6 @@ export function LabLink({ study }: { study: CaseStudy }) {
 function CaseLink({ study }: { study: CaseStudy }) {
   return (
     <Link href={`/projects/${study.slug}/`} className="read-link">
-      <BookOpen size={15} aria-hidden="true" />
       Case study<span className="sr-only"> for {study.name}</span>
     </Link>
   );
@@ -47,10 +46,10 @@ export function StudyVisual({ study, preload = false }: { study: CaseStudy; prel
   );
 }
 
-export function Flagships() {
+export function StudyPair({ projects }: { projects: CaseStudy[] }) {
   return (
     <div className="flagships">
-      {studies.slice(0, 2).map((study) => (
+      {projects.map((study) => (
         <article key={study.slug} className={`flagship study-${study.slug}`}>
           <StudyVisual study={study} preload />
           <div className="study-copy">

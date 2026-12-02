@@ -18,7 +18,7 @@ For the production export, run `npm run build` and serve the resulting `out/` fo
 - [Case studies](lib/case-studies.ts) hold the selected project descriptions, actions and source references.
 - [Portfolio sections](components/Portfolio.tsx) present the project visuals, background and archive.
 - The [project catalog](data/projects.json) retains the existing project URLs.
-- The [Naxe generator](https://github.com/NaxeCode/NaxeCode/tree/main/.github/brand) supplies the static sky, mark and palette. The site self-hosts Geist and Geist Mono.
+- [Global styles](app/globals.css) set the palette. The site self-hosts Geist and Geist Mono.
 
 The Pages workflow publishes changes merged into the default branch. [Live portfolio](https://naxe.dev/) · [MIT license](LICENSE)
 

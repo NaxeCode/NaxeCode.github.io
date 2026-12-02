@@ -5,14 +5,14 @@
   min-height: 34px;
   padding: 5px max(18px, calc((100% - 1120px) / 2));
   box-sizing: border-box;
-  background: #0b0e1a;
-  border-bottom: 1px solid #384155;
+  background: #fafaf8;
+  border-bottom: 1px solid #d0d1cd;
   font:
     500 12px/1.45 system-ui,
     sans-serif;
   letter-spacing: normal;
   text-align: left;
-  color: #8b95ad;
+  color: #585b56;
 }
 .naxe-lab-context a {
   display: inline;
@@ -23,24 +23,24 @@
   text-transform: none;
   white-space: nowrap;
   text-decoration: none;
-  color: #cbd7ec;
+  color: #525550;
   background: none;
   border: 0;
 }
 .naxe-lab-context a:first-child {
-  color: #f1f3fc;
+  color: #252724;
   font-weight: 650;
 }
 .naxe-lab-context a.naxe-case-link {
   margin-left: auto;
-  color: #94dcf5;
+  color: #264f8b;
 }
 .naxe-lab-context a:hover {
-  color: white;
+  color: #252724;
   text-decoration: underline;
 }
 .naxe-lab-context a:focus-visible {
-  outline: 2px solid #94dcf5;
+  outline: 2px solid #264f8b;
   outline-offset: 2px;
 }
 @media (max-width: 380px) {

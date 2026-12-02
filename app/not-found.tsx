@@ -8,7 +8,7 @@ export default function NotFound() {
   return (
     <div className="mx-auto max-w-2xl px-4 py-24 text-center">
       <div className="space-y-6">
-        <h1 className="display text-aura inline-block">404</h1>
+        <h1 className="display inline-block">404</h1>
         <h2 className="h2">{copy.notFound.title}</h2>
         <p className="lead">
           {copy.notFound.description}
