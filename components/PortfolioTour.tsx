@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import { Download } from 'lucide-react';
 import chapters from '@/data/portfolio-tour.json';
 
 export function PortfolioTour() {
@@ -21,7 +20,6 @@ export function PortfolioTour() {
       </video>
       <div className="tour-downloads">
         <a href="/tour/engineering-labs.mp4" download>
-          <Download size={14} aria-hidden="true" />
           Download MP4
         </a>
         <a href="/tour/engineering-labs.vtt" download>
