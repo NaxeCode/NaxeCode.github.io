@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     siteName: copyData.site.brand,
     locale: "en_US",
     type: "website",
-    images: [{ url: "/og.png", width: 1280, height: 640, alt: "Aladdin Ali, software engineer in South Florida. naxe.dev" }],
+    images: [{ url: "/og.png", width: 1280, height: 640, alt: "Aladdin Ali, software engineer. naxe.dev" }],
   },
   twitter: {
     card: "summary_large_image",

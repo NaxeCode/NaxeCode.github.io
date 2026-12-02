@@ -5,7 +5,7 @@ import { loadProjects } from '@/lib/data-loader';
 
 export const metadata = {
   title: 'Projects | Aladdin Ali',
-  description: 'Games, software and experiments by Aladdin Ali.',
+  description: 'Software projects and experiments by Aladdin Ali.',
 };
 
 export default function ProjectsPage() {
