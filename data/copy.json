@@ -1,11 +1,11 @@
 {
   "site": {
     "brand": "NaxeCode",
-    "title": "Aladdin Ali | Applied AI, .NET and graphics",
-    "description": "I’m a software engineer in South Florida. Try my games, graphics tools and C# projects.",
-    "ogTitle": "Aladdin Ali | Applied AI, .NET and graphics",
-    "ogDescription": "I’m a software engineer in South Florida. Try my games, graphics tools and C# projects.",
-    "locationLine": "Based in Florida (open to U.S. relocation). C# / .NET, TypeScript, Postgres, Redis, Python workers, Next.js."
+    "title": "Aladdin Ali | Software engineer",
+    "description": "Backend tools in C#, 3D simulations, and experiments with game graphics and local AI models.",
+    "ogTitle": "Aladdin Ali | Software engineer",
+    "ogDescription": "Backend tools in C#, 3D simulations, and experiments with game graphics and local AI models.",
+    "locationLine": "Software engineer"
   },
   "nav": {
     "about": "About",
@@ -15,7 +15,7 @@
   },
   "hero": {
     "eyebrow": "Aladdin Ali · Naxe",
-    "title": "Applied AI, .NET and graphics",
+    "title": "Software engineer",
     "primaryCta": "Email me",
     "secondaryCta": "View projects"
   },

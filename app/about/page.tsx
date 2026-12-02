@@ -3,7 +3,7 @@ import { loadExperience } from '@/lib/data-loader';
 export const metadata = {
   title: 'Background | Aladdin Ali',
   description:
-    'My work in game graphics, C# and banking software.',
+    'My work in backend software and game graphics.',
 };
 
 export default function AboutPage() {
@@ -13,7 +13,7 @@ export default function AboutPage() {
       <header className="page-intro">
         <h1>About me</h1>
         <p>
-          I started making games in 2015. At Sandbox Network I worked with artists to figure out why a visual effect was slowing a game down.
+          I’m a software engineer. I’ve built banking integrations and scheduling tools. At Sandbox Network I worked with artists to figure out why a visual effect was slowing a game down.
         </p>
       </header>
       <section className="about-story">
@@ -29,7 +29,6 @@ export default function AboutPage() {
       </section>
       <section className="career-list" id="experience">
         <h2>Experience</h2>
-        <p>I’m open to senior .NET and applied AI roles.</p>
         {experience.map((item) => (
           <section className="career-row" key={item.company}>
             <div>
