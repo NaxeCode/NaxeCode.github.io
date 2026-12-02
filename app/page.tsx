@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { ArrowRight, Play } from 'lucide-react';
-import { Background, DigestFeature, Flagships, SimulationStudies, MoreWork } from '@/components/Portfolio';
+import { Background, DigestFeature, Flagships } from '@/components/Portfolio';
 
 export default function HomePage() {
   return (
@@ -8,26 +8,21 @@ export default function HomePage() {
       <header className="portfolio-intro">
         <div>
           <p className="intro-byline">
-            <strong>Aladdin Ali</strong> <span aria-hidden="true">/</span> Software engineer
+            Software engineer in South Florida
           </p>
-          <h1>
-            Applied AI, .NET
-            <br /> and graphics.
-          </h1>
+          <h1>Aladdin Ali</h1>
         </div>
         <div className="intro-prose">
           <p>
-            I built graphics diagnostics for game engines and C# tools for regulated simulations. When an
-            AI system gets something wrong, I want the next engineer to be able to trace the decision and
-            replay it.
+            I’ve been making games since 2015. My day jobs have taken me from graphics engines to banking software.
           </p>
           <div className="intro-actions">
             <Link className="text-action" href="/projects/#tour">
               <Play aria-hidden="true" size={14} />
-              Watch the 40-second tour
+              Watch the tour (40s)
             </Link>
             <Link className="text-action" href="/about/">
-              My background
+              About me
               <ArrowRight aria-hidden="true" size={15} />
             </Link>
           </div>
@@ -37,15 +32,13 @@ export default function HomePage() {
         <div className="group-line">
           <h2 id="selected-title">Selected work</h2>
           <Link href="/projects/">
-            Project index
+            All projects
             <ArrowRight size={14} aria-hidden="true" />
           </Link>
         </div>
         <Flagships />
         <DigestFeature />
       </section>
-      <SimulationStudies />
-      <MoreWork />
       <Background />
     </div>
   );
