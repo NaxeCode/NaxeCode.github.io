@@ -9,7 +9,7 @@ import { Analytics } from "@/components/Analytics";
 import copyData from "@/data/copy.json";
 
 export const viewport: Viewport = {
-  themeColor: "#0b0e1a",
+  themeColor: "#fafaf8",
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
@@ -43,7 +43,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="dark" suppressHydrationWarning>
+    <html lang="en">
       <body className={`${GeistSans.variable} ${GeistMono.variable} font-sans`}>
         <a href="#main-content" className="skip-to-content">
           Skip to content
