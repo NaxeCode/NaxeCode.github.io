@@ -26,8 +26,8 @@
   {
     "slug": "ground",
     "title": "Ground",
-    "summary": "Financial-analysis platform foundation: Next.js front end, ASP.NET Core API, Python workers, Redis, and Postgres/TimescaleDB, with clean service boundaries. Work in progress.",
-    "description": "Ground is a financial-analysis platform prototype, built as a monorepo. The goal so far is the foundation, not features: a clean local setup with the main system boundaries in place so the product can grow without rewriting it. The UI surface exists, but much of the data behind it is still placeholder-backed. Real auth, portfolio data, alerting, and execution flows are not done yet.",
+    "summary": "A financial analysis prototype. Much of the data is still placeholder data.",
+    "description": "The ASP.NET Core API queues analysis in Redis for a Python worker. The stack runs locally with Docker Compose. Authentication, live portfolios, alerts and trade execution are unfinished.",
     "highlights": [
       "Next.js App Router front end talking to the API through a typed SDK and shared contracts.",
       "ASP.NET Core API with a Redis-backed analysis queue.",
@@ -78,8 +78,8 @@
   {
     "slug": "stargazers-cosmic-watchlist",
     "title": "Cosmic Watchlist",
-    "summary": "Shipped server-first watchlist for anime, film, TV, and games: auth, fast CRUD, shareable filters, stats, recommendations.",
-    "description": "A server-first watchlist that stays simple under messy metadata and heavy filtering. Writes go through Server Actions with Zod validation, the database is the source of truth, and pages revalidate after writes instead of relying on heavy client caching. Filters live in the URL so any view can be bookmarked or shared. Optional TMDB/OMDb enrichment adds recommendations without complicating the core workflow.",
+    "summary": "Keep track of what you watch, play and read.",
+    "description": "Filters live in the URL, so you can send someone the exact view you’re looking at. The app saves edits to Postgres and can pull in recommendations from TMDB and OMDb.",
     "highlights": [
       "Server-first CRUD via Server Actions with Zod validation.",
       "Google sign-in via Auth.js with Postgres sessions.",
@@ -115,8 +115,8 @@
   {
     "slug": "activitymux",
     "title": "ActivityMux",
-    "summary": "Desktop app for Windows and Linux that sets one Discord Rich Presence from presets, process rules, or a manual pin.",
-    "description": "ActivityMux runs one loop in a Rust background thread: list running processes, resolve a single preset (manual pin first, then the highest-priority matching process rule, then the default), and publish it over Discord IPC. It reconnects when Discord restarts and re-sends on a heartbeat. Config is a versioned JSON file written through a temp file and backup, so an interrupted save can't leave it broken. Released for Windows and Linux.",
+    "summary": "Change your Discord status when you switch apps. Available for Windows and Linux.",
+    "description": "ActivityMux checks which apps are running. A pinned status wins, then the highest priority matching rule, then the default. It reconnects when Discord restarts and backs up your settings before saving.",
     "highlights": [
       "Presence presets and timers, with a manual pin and a default fallback.",
       "Process rules with priorities, matching any or all of a rule's processes.",
@@ -140,8 +140,8 @@
   {
     "slug": "minnen",
     "title": "Minnen",
-    "summary": "A psychological game about night terrors. Haxe and HaxeFlixel, in development.",
-    "description": "Minnen is a psychological game about night terrors, built in Haxe with HaxeFlixel and LDtk for levels. It's one of the longer-running projects from making games since 2015, and it's still in development.",
+    "summary": "A game about night terrors, still in development.",
+    "description": "The ground rolls away as you walk. I wrapped a flat map around a cylinder using the game camera. The game uses HaxeFlixel and I build levels in LDtk.",
     "highlights": [
       "Haxe + HaxeFlixel, with flixel-addons.",
       "Levels built in LDtk via the ldtk-haxe-api."

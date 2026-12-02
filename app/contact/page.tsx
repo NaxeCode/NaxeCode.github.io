@@ -11,11 +11,9 @@ export default function ContactPage() {
   return (
     <div className="portfolio-shell inner-page contact-page">
       <header className="page-intro">
-        <p className="intro-byline">Contact</p>
-        <h1>Get in touch</h1>
+        <h1>Email me</h1>
         <p>
-          For engineering roles or a question about something I built, email me. I’m based in South
-          Florida and open to relocating within the United States.
+          I’m in South Florida and open to relocating within the US for the right role.
         </p>
       </header>
       <a className="contact-address" href={`mailto:${contact.email}`}>

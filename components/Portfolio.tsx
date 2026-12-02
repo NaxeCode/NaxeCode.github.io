@@ -136,8 +136,7 @@ export function MoreWork() {
             <Link href="/projects/lmms-nebula/">LMMS-Nebula</Link>
           </h3>
           <p>
-            This fork adds a local control socket and a tool adapter to the LMMS music workstation.
-            Explore a four-track score and hear your edits.
+            I added a way to edit songs in LMMS from code. Change a note in this loop and listen.
           </p>
           <figure className="native-loop">
             <figcaption>Low Tide Relay / 10 seconds, rendered in LMMS</figcaption>
@@ -148,7 +147,7 @@ export function MoreWork() {
           </figure>
         </div>
         <a className="lab-link" href="/labs/lmms-session/">
-          Open audio lab
+          Edit the loop
           <ArrowUpRight size={15} aria-hidden="true" />
         </a>
       </div>
@@ -156,19 +155,17 @@ export function MoreWork() {
         <div>
           <h3>Minnen</h3>
           <p>
-            My Haxe game projects a flat map onto a cylinder. The camera makes the ground appear to roll
-            away from the player.
+            A game about night terrors. The ground rolls away as you walk.
           </p>
           <a href="https://github.com/NaxeCode/Minnen/blob/34f8c86dc4ec04ed8d2ba5d721a35e7ba97c77c3/source/logworld/LogCamera.hx">
-            Read the camera math
+            See how the camera works
             <ArrowUpRight size={14} aria-hidden="true" />
           </a>
         </div>
         <div>
           <h3>ActivityMux</h3>
           <p>
-            A Rust desktop utility picks a Discord presence from running processes. A manual pin takes
-            precedence over automatic rules.
+            Set your Discord status based on which app is running, or pin one yourself.
           </p>
           <a href="https://github.com/NaxeCode/activitymux/releases">
             Browse releases
@@ -178,11 +175,10 @@ export function MoreWork() {
         <div>
           <h3>Kruu</h3>
           <p>
-            I integrated work-order extraction and scheduling for a Miami hackathon team. Faye’s demo
-            follows a fictional outdoor shift.
+            Our hackathon team built Kruu to plan outdoor shifts around Miami’s heat. I connected work orders to the scheduler.
           </p>
           <a href="https://github.com/NaxeCode/heatshift/releases/tag/hackathon-demo-2026-10-10">
-            Watch the team demo
+            Watch Faye’s demo
             <ArrowUpRight size={14} aria-hidden="true" />
           </a>
         </div>
@@ -194,19 +190,12 @@ export function MoreWork() {
 export function Background() {
   return (
     <section id="about" className="background-section" aria-labelledby="background-title">
-      <h2 className="group-title" id="background-title">
-        Engineering background
-      </h2>
+      <h2 className="group-title" id="background-title">Work history</h2>
       <div id="experience" className="background-columns">
-        <h3 id="journey">From rendering engines to regulated systems.</h3>
+        <p id="journey">I’m open to senior .NET and applied AI roles.</p>
         <div>
-          <p>
-            I started making games in 2015. Graphics work taught me to capture a bad frame and isolate
-            the change. I carried that habit into C# diagnostics, simulation tooling and the backend
-            systems behind regulated games.
-          </p>
           <Link className="text-action" href="/about/">
-            Read my background
+            Where I’ve worked
             <ArrowRight size={16} aria-hidden="true" />
           </Link>
         </div>

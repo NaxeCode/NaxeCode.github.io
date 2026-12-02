@@ -37,7 +37,7 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
         ))}
         {study.sources.length > 0 && (
           <section>
-            <h2>Inspect the implementation</h2>
+            <h2>Source code</h2>
             <ul className="source-list">
               {study.sources.map((source) => (
                 <li key={source.href}>

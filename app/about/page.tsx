@@ -1,11 +1,10 @@
-import Link from 'next/link';
 import { loadExperience } from '@/lib/data-loader';
 import { ArrowRight } from 'lucide-react';
 
 export const metadata = {
   title: 'Background | Aladdin Ali',
   description:
-    'Aladdin Ali’s work in game graphics, full-stack engineering, C# diagnostics and applied AI.',
+    'My work in game graphics, C# and banking software.',
 };
 
 export default function AboutPage() {
@@ -16,26 +15,23 @@ export default function AboutPage() {
         <p className="intro-byline">About</p>
         <h1>Aladdin Ali</h1>
         <p>
-          I’m a software engineer in South Florida. I started by making games and moved from engine
-          graphics into backend services, enterprise C# tooling and applied AI.
+          I started making games in 2015. At Sandbox Network I worked with artists to figure out why a visual effect was slowing a game down.
         </p>
       </header>
       <section className="about-story">
-        <h2>How I work</h2>
+        <h2>Game music</h2>
         <div>
           <p>
-            In graphics, “it looks wrong” is often the first bug report. Capturing the frame, isolating a
-            change and checking the result gave me a way to make progress. I use the same approach when a
-            model borrows the wrong source or a service loses track of an external operation.
+            I wanted to write music for a game in code, so I added a way for scripts to edit a song in LMMS.
           </p>
-          <Link className="text-action" href="/projects/">
-            Explore my public work
+          <a className="text-action" href="/labs/lmms-session/">
+            Play the loop
             <ArrowRight size={16} aria-hidden="true" />
-          </Link>
+          </a>
         </div>
       </section>
       <section className="career-list" id="experience">
-        <h2 className="group-title">Professional experience</h2>
+        <h2 className="group-title">Experience</h2>
         {experience.map((item) => (
           <section className="career-row" key={item.company}>
             <div>

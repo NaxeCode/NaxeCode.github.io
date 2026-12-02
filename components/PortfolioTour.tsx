@@ -5,11 +5,7 @@ import chapters from '@/data/portfolio-tour.json';
 export function PortfolioTour() {
   return (
     <section id="tour" className="tour-section" aria-labelledby="tour-title">
-      <h2 id="tour-title">A 40-second tour of the labs</h2>
-      <p>
-        Watch a render comparison, a ledger replay, a model’s missed correction and an edit to a
-        four-track score.
-      </p>
+      <h2 id="tour-title">Project tour (40s)</h2>
       <video
         controls
         playsInline
@@ -36,7 +32,7 @@ export function PortfolioTour() {
         </a>
       </div>
       <details className="tour-transcript">
-        <summary>Read the transcript and source credits</summary>
+        <summary>Transcript and credits</summary>
         {chapters.map((chapter) => (
           <div className="transcript-row" key={chapter.slug}>
             <h3>
@@ -47,9 +43,7 @@ export function PortfolioTour() {
           </div>
         ))}
         <p>
-          Recorded from the four portfolio labs. The music comes from the LMMS Session browser
-          synthesizer playing the edited score <i>Low Tide Relay</i>. LMMS is the upstream workstation.
-          Each project’s case study links its implementation and contributors.
+          Music: <i>Low Tide Relay</i>, played in the browser with the LMMS Session synth.
         </p>
       </details>
     </section>
