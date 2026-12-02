@@ -1,9 +1,7 @@
-import Link from "next/link";
 import { getStudy } from "@/lib/case-studies";
 import { CaseStudyPage } from "@/components/CaseStudyPage";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ExternalLink, Github } from "lucide-react";
 import { getProjectBySlug, loadCopy } from "@/lib/data-loader";
 import { OutboundLink } from "@/components/TrackedLink";
 import { IdentityRow } from "@/components/IdentityRow";
@@ -35,15 +33,8 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const isWatchlist = project.slug === "stargazers-cosmic-watchlist";
 
   return (
-    <div className="mx-auto max-w-reading px-4 sm:px-6 md:px-8">
-      <div className="pt-8">
-        <Link href="/#projects" className="link">
-          <ArrowLeft className="h-4 w-4" />
-          {copy.projectsDetail.back}
-        </Link>
-      </div>
-
-      <article className="section-fade mt-10 space-y-10">
+    <div className="portfolio-shell archive-project">
+      <article className="section-fade space-y-8">
         <header className="space-y-5">
           <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
             <IdentityRow brand={getBrand(project)} title={project.title} as="h1" titleClassName="text-3xl" />
@@ -52,14 +43,12 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           <p className="lead">{project.summary}</p>
           <div className="flex flex-wrap gap-3">
             {project.github && (
-              <OutboundLink href={project.github} label={`${project.title} - GitHub`} className="btn btn-primary">
-                <Github className="h-4 w-4" />
+              <OutboundLink href={project.github} label={`${project.title} - GitHub`} className="project-action">
                 {copy.projectsDetail.viewCode}
               </OutboundLink>
             )}
             {project.demo && (
-              <OutboundLink href={project.demo} label={`${project.title} - Live Site`} className="btn btn-secondary">
-                <ExternalLink className="h-4 w-4" />
+              <OutboundLink href={project.demo} label={`${project.title} - Live Site`} className="project-action">
                 {copy.projectsDetail.liveSite}
               </OutboundLink>
             )}

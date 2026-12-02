@@ -16,7 +16,7 @@ For the production export, run `npm run build` and serve the resulting `out/` fo
 ## Where to look
 
 - [Case studies](lib/case-studies.ts) hold the selected project descriptions, actions and source references.
-- [Portfolio sections](components/Portfolio.tsx) present the project visuals, background and archive.
+- [Project index](app/projects/page.tsx) links the demos and writeups.
 - The [project catalog](data/projects.json) retains the existing project URLs.
 - [Global styles](app/globals.css) set the palette. The site self-hosts Geist and Geist Mono.
 

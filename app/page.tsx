@@ -1,46 +1,29 @@
 import Link from 'next/link';
-import { ArrowUpRight, Play } from 'lucide-react';
-import { Background, StudyPair } from '@/components/Portfolio';
-import { FrameComparison } from '@/components/FrameComparison';
-import { studies } from '@/lib/case-studies';
 
 export default function HomePage() {
-  const [frame, photon, digest] = studies;
   return (
-    <div className="portfolio-shell">
-      <header className="portfolio-intro">
-        <div className="intro-prose">
-          <h1>Aladdin Ali</h1>
-          <p className="intro-role">Software engineer in South Florida</p>
-          <p className="intro-story">
-            I’ve been making games since 2015. My day jobs have taken me from graphics engines to banking software.
-          </p>
-          <div className="intro-actions">
-            <Link className="tour-action" href="/projects/#tour">
-              <Play aria-hidden="true" size={14} /> Watch the tour (40s)
-            </Link>
-            <Link className="text-action" href="/about/">About me</Link>
-          </div>
-        </div>
-        <figure className="intro-demo">
-          <FrameComparison />
-          <figcaption>
-            <div>
-              <Link href={`/projects/${frame.slug}/`}>{frame.name}</Link>
-              <p>Drag to find the missing ring.</p>
-            </div>
-            <a href={frame.lab}>Open lab <ArrowUpRight size={15} aria-hidden="true" /></a>
-          </figcaption>
-        </figure>
+    <article className="portfolio-shell home">
+      <header id="about">
+        <h1>Aladdin Ali</h1>
+        <p id="journey">
+          I’m a software engineer in South Florida. I’ve been making games since 2015.
+        </p>
       </header>
-      <section id="projects" className="selected-work" aria-labelledby="selected-title">
-        <div className="group-line">
-          <h2 id="selected-title">Selected work</h2>
-          <Link href="/projects/">All projects</Link>
-        </div>
-        <StudyPair projects={[photon, digest]} />
+
+      <section id="projects" aria-labelledby="home-projects">
+        <h2 id="home-projects">Projects</h2>
+        <ul className="project-list">
+          <li><Link href="/projects/minnen/">Minnen</Link><span>A game about night terrors.</span></li>
+          <li><a href="/labs/frame-triage/">Frame Triage</a><span>Find what changed between two renders.</span></li>
+          <li><a href="/labs/photon-trail/">Photon Trail</a><span>Match bank charges to receipts.</span></li>
+          <li><Link href="/projects/cosmic-digest/">Cosmic Digest</Link><span>A news briefing I built in C#.</span></li>
+        </ul>
       </section>
-      <Background />
-    </div>
+
+      <nav className="home-links" aria-label="More about my work">
+        <Link href="/projects/">All projects</Link>
+        <Link id="experience" href="/about/">About me</Link>
+      </nav>
+    </article>
   );
 }

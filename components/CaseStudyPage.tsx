@@ -1,59 +1,47 @@
-import Link from 'next/link';
-import { ArrowLeft, ArrowUpRight } from 'lucide-react';
-import { LabLink, StudyVisual } from './Portfolio';
 import type { CaseStudy } from '@/lib/case-studies';
+import { StudyVisual } from './Portfolio';
 
 export function CaseStudyPage({ study }: { study: CaseStudy }) {
   return (
-    <article className="portfolio-shell case-page">
-      <Link href="/projects/" className="back-link">
-        <ArrowLeft size={15} aria-hidden="true" />
-        All work
-      </Link>
-      <header className="case-heading">
-        <p className="work-discipline">{study.discipline}</p>
+    <article className="portfolio-shell reading-page case-page">
+      <header>
         <h1>{study.name}</h1>
-        <p className="case-intro">{study.summary}</p>
-        <LabLink study={study} />
+        <p>{study.summary}</p>
+        <a href={study.lab}>{study.action}</a>
       </header>
       <figure className="case-visual">
-        <StudyVisual study={study} preload />
+        <StudyVisual study={study} />
         <figcaption>{study.caption}</figcaption>
       </figure>
-      <div className="case-notes">
-        {study.sections.map((section) => (
-          <section key={section.title}>
-            <h2>{section.title}</h2>
-            <div>
-              <p>{section.body}</p>
-              {section.link && (
-                <a className="text-action" href={section.link.href}>
-                  {section.link.label}
-                  <ArrowUpRight size={14} aria-hidden="true" />
-                </a>
-              )}
-            </div>
-          </section>
-        ))}
-        {study.sources.length > 0 && (
-          <section>
-            <h2>Source code</h2>
-            <ul className="source-list">
-              {study.sources.map((source) => (
-                <li key={source.href}>
-                  <a href={source.href}>
-                    <span>
-                      {source.title}
-                      <ArrowUpRight size={15} aria-hidden="true" />
-                    </span>
-                    <small>{source.detail}</small>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
-      </div>
+      {study.slug === 'lmms-nebula' && (
+        <figure className="native-loop">
+          <figcaption>Low Tide Relay, recorded in LMMS (10s)</figcaption>
+          <audio controls preload="none" aria-label="Listen to Low Tide Relay">
+            <source src="/studies/low-tide-relay.m4a" type="audio/mp4" />
+            <source src="/labs/lmms-session/low-tide-relay.ogg" type="audio/ogg" />
+          </audio>
+        </figure>
+      )}
+      {study.sections.map(section => (
+        <section key={section.title}>
+          <h2>{section.title}</h2>
+          <p>{section.body}</p>
+          {section.link && <a href={section.link.href}>{section.link.label}</a>}
+        </section>
+      ))}
+      {study.sources.length > 0 && (
+        <section>
+          <h2>Source code</h2>
+          <ul className="sources">
+            {study.sources.map(source => (
+              <li key={source.href}>
+                <a href={source.href}>{source.title}</a>
+                <p>{source.detail}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </article>
   );
 }

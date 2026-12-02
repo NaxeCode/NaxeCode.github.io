@@ -2,36 +2,18 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { ArrowUpRight } from 'lucide-react';
 
 export default function Header() {
   const path = usePathname() || '/';
+  if (path === '/') return null;
+
   return (
-    <header className="site-header">
-      <nav aria-label="Main navigation" className="portfolio-shell masthead">
-        <Link className="masthead-brand" href="/" aria-label="Naxe, Aladdin Ali's home">
-          {/* eslint-disable-next-line @next/next/no-img-element -- an exported static SVG mark */}
-          <img src="/icon.svg" alt="" width="28" height="28" />
-          <span>Naxe</span>
-        </Link>
-        <div className="masthead-links">
-          <Link href="/projects/" aria-current={path.startsWith('/projects') ? 'page' : undefined}>
-            Work
-          </Link>
-          <Link href="/about/" aria-current={path.startsWith('/about') ? 'page' : undefined}>
-            About
-          </Link>
-          <a href="https://github.com/NaxeCode">
-            GitHub <ArrowUpRight aria-hidden="true" size={13} />
-          </a>
-          <Link
-            href="/contact/"
-            className="nav-contact"
-            aria-current={path.startsWith('/contact') ? 'page' : undefined}
-          >
-            Contact
-          </Link>
-        </div>
+    <header className="portfolio-shell masthead">
+      <nav aria-label="Main navigation">
+        <Link href="/">Aladdin Ali</Link>
+        <Link href="/projects/" aria-current={path.startsWith('/projects') ? 'page' : undefined}>Projects</Link>
+        <Link href="/about/" aria-current={path.startsWith('/about') ? 'page' : undefined}>About</Link>
+        <Link href="/contact/" aria-current={path.startsWith('/contact') ? 'page' : undefined}>Contact</Link>
       </nav>
     </header>
   );

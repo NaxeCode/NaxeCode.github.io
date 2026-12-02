@@ -1,4 +1,3 @@
-import { ArrowUpRight } from 'lucide-react';
 import { loadProfile } from '@/lib/data-loader';
 
 export const metadata = {
@@ -9,7 +8,7 @@ export const metadata = {
 export default function ContactPage() {
   const { contact } = loadProfile();
   return (
-    <div className="portfolio-shell inner-page contact-page">
+    <div className="portfolio-shell reading-page contact-page">
       <header className="page-intro">
         <h1>Email me</h1>
         <p>
@@ -18,18 +17,7 @@ export default function ContactPage() {
       </header>
       <a className="contact-address" href={`mailto:${contact.email}`}>
         {contact.email}
-        <ArrowUpRight size={24} aria-hidden="true" />
       </a>
-      <div className="contact-links">
-        <a href={contact.linkedin}>
-          LinkedIn
-          <ArrowUpRight size={15} aria-hidden="true" />
-        </a>
-        <a href={contact.github}>
-          GitHub
-          <ArrowUpRight size={15} aria-hidden="true" />
-        </a>
-      </div>
     </div>
   );
 }
