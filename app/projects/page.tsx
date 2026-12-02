@@ -1,5 +1,6 @@
 import { PortfolioTour } from '@/components/PortfolioTour';
-import { DigestFeature, Flagships, SimulationStudies, MoreWork, ProjectArchive } from '@/components/Portfolio';
+import { DigestFeature, StudyPair, SimulationStudies, MoreWork, ProjectArchive } from '@/components/Portfolio';
+import { studies } from '@/lib/case-studies';
 
 export const metadata = {
   title: 'Projects | Aladdin Ali',
@@ -14,7 +15,7 @@ export default function ProjectsPage() {
         <h1>Projects</h1>
       </header>
       <section aria-label="Selected work">
-        <Flagships />
+        <StudyPair projects={studies.slice(0, 2)} />
         <DigestFeature />
       </section>
       <PortfolioTour />

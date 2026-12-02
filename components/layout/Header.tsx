@@ -11,7 +11,7 @@ export default function Header() {
       <nav aria-label="Main navigation" className="portfolio-shell masthead">
         <Link className="masthead-brand" href="/" aria-label="Naxe, Aladdin Ali's home">
           {/* eslint-disable-next-line @next/next/no-img-element -- an exported static SVG mark */}
-          <img src="/icon.svg" alt="" width="34" height="34" />
+          <img src="/icon.svg" alt="" width="28" height="28" />
           <span>Naxe</span>
         </Link>
         <div className="masthead-links">
