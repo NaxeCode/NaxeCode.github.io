@@ -1,5 +1,4 @@
 import { loadExperience } from '@/lib/data-loader';
-import { ArrowRight } from 'lucide-react';
 
 export const metadata = {
   title: 'Background | Aladdin Ali',
@@ -10,10 +9,9 @@ export const metadata = {
 export default function AboutPage() {
   const experience = loadExperience();
   return (
-    <article className="portfolio-shell inner-page">
+    <article className="portfolio-shell reading-page">
       <header className="page-intro">
-        <p className="intro-byline">About</p>
-        <h1>Aladdin Ali</h1>
+        <h1>About me</h1>
         <p>
           I started making games in 2015. At Sandbox Network I worked with artists to figure out why a visual effect was slowing a game down.
         </p>
@@ -26,12 +24,12 @@ export default function AboutPage() {
           </p>
           <a className="text-action" href="/labs/lmms-session/">
             Play the loop
-            <ArrowRight size={16} aria-hidden="true" />
           </a>
         </div>
       </section>
       <section className="career-list" id="experience">
-        <h2 className="group-title">Experience</h2>
+        <h2>Experience</h2>
+        <p>I’m open to senior .NET and applied AI roles.</p>
         {experience.map((item) => (
           <section className="career-row" key={item.company}>
             <div>
