@@ -1,10 +1,10 @@
 {
   "name": "Aladdin Ali",
   "alias": "Naxe",
-  "title": "Software engineer in applied AI, .NET and graphics",
+  "title": "Software engineer",
   "about": [
-    "I started in game graphics and went on to build C# diagnostics and backend systems.",
-    "I build applied AI tools that preserve the source material and make unexpected results reproducible."
+    "I build backend tools in C# and TypeScript.",
+    "On the side I tinker with 3D simulation, game graphics, and local AI models."
   ],
   "buildingNow": "Frame Triage for render regressions, Photon Trail for reconciliation, and source inspection in Cosmic Digest.",
   "skills": [
