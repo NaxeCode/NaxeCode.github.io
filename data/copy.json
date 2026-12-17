@@ -2,9 +2,9 @@
   "site": {
     "brand": "NaxeCode",
     "title": "Aladdin Ali | Software engineer",
-    "description": "Backend tools in C#, 3D simulations, and experiments with game graphics and local AI models.",
+    "description": "Software engineer in South Florida working with C#, .NET and React. Explore my work in banking, backend systems and automation.",
     "ogTitle": "Aladdin Ali | Software engineer",
-    "ogDescription": "Backend tools in C#, 3D simulations, and experiments with game graphics and local AI models.",
+    "ogDescription": "Software engineer in South Florida working with C#, .NET and React. Explore my work in banking, backend systems and automation.",
     "locationLine": "Software engineer"
   },
   "nav": {
@@ -42,7 +42,7 @@
     "experience": {
       "label": "Experience",
       "heading": "Experience",
-      "description": "Backend and full-stack roles, starting from engine and graphics work."
+      "description": "Software engineering in banking, entertainment and small business."
     },
     "journey": {
       "label": "Personal Journey",
