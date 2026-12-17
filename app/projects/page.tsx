@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { PortfolioTour } from '@/components/PortfolioTour';
+import { selectedProjects } from '@/lib/project-index';
 import { studies } from '@/lib/case-studies';
 import { loadProjects } from '@/lib/data-loader';
 
@@ -9,15 +10,21 @@ export const metadata = {
 };
 
 export default function ProjectsPage() {
-  const otherProjects = loadProjects().filter(project => !studies.some(study => study.slug === project.slug));
+  const selected = new Set(selectedProjects.map(project => project.slug));
+  const projects = [
+    ...selectedProjects,
+    ...studies.filter(study => !selected.has(study.slug)).map(study => ({ ...study, demo: study.lab })),
+  ];
+  const catalog = new Set(projects.map(project => project.slug));
+  const otherProjects = loadProjects().filter(project => !catalog.has(project.slug));
   return (
     <article className="portfolio-shell reading-page">
       <h1>Projects</h1>
       <ul className="project-list">
-        {studies.map(study => (
-          <li key={study.slug}>
-            <Link href={`/projects/${study.slug}/`}>{study.name}</Link>
-            <a className="demo-link" href={study.lab}>{study.action}</a>
+        {projects.map(project => (
+          <li key={project.slug}>
+            <Link href={`/projects/${project.slug}/`}>{project.name}</Link>
+            <a className="demo-link" href={project.demo}>{project.action}</a>
           </li>
         ))}
       </ul>
