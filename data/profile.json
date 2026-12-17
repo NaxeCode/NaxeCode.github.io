@@ -3,10 +3,10 @@
   "alias": "Naxe",
   "title": "Software engineer",
   "about": [
-    "I build backend tools in C# and TypeScript.",
-    "On the side I tinker with 3D simulation, game graphics, and local AI models."
+    "I’m a software engineer based in South Florida. I’ve built software for banks, entertainment studios and small businesses, mostly in C#, .NET and React.",
+    "I also have a habit of spending more time automating something than it would’ve taken me to do it myself."
   ],
-  "buildingNow": "Frame Triage for render regressions, Photon Trail for reconciliation, and source inspection in Cosmic Digest.",
+  "buildingNow": "Photon Trail, Cosmic Digest, Cosmic Watchlist, Schedule Rehearsal and Frame Triage.",
   "skills": [
     "C# / .NET",
     "ASP.NET Core",

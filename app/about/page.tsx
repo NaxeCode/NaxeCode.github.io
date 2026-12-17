@@ -3,7 +3,7 @@ import { loadExperience } from '@/lib/data-loader';
 export const metadata = {
   title: 'Background | Aladdin Ali',
   description:
-    'My work in backend software and game graphics.',
+    'My work at BankUnited, MahiGaming, Affordable Lock and Sandbox Network.',
 };
 
 export default function AboutPage() {
@@ -13,20 +13,9 @@ export default function AboutPage() {
       <header className="page-intro">
         <h1>About me</h1>
         <p>
-          I’m a software engineer. I’ve built banking integrations and scheduling tools. At Sandbox Network I worked with artists to figure out why a visual effect was slowing a game down.
+          I work mostly in C#, .NET and React. I’m particularly interested in how engineers can use AI to build software while maintaining control over its quality and behavior.
         </p>
       </header>
-      <section className="about-story">
-        <h2>Game music</h2>
-        <div>
-          <p>
-            I wanted to write music for a game in code, so I added a way for scripts to edit a song in LMMS.
-          </p>
-          <a className="text-action" href="/labs/lmms-session/">
-            Play the loop
-          </a>
-        </div>
-      </section>
       <section className="career-list" id="experience">
         <h2>Experience</h2>
         {experience.map((item) => (
@@ -44,6 +33,17 @@ export default function AboutPage() {
             </div>
           </section>
         ))}
+      </section>
+      <section className="about-story">
+        <h2>Game music</h2>
+        <div>
+          <p>
+            I wanted to write music for a game in code, so I added a way for scripts to edit a song in LMMS.
+          </p>
+          <a className="text-action" href="/labs/lmms-session/">
+            Play the loop
+          </a>
+        </div>
       </section>
     </article>
   );

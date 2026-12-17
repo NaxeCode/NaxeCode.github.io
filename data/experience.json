@@ -1,47 +1,47 @@
 [
   {
-    "role": "Backend Engineer (Contract)",
-    "company": "Regulated banking platform",
-    "period": "2026",
-    "location": "South Florida (hybrid)",
+    "role": "Software Engineer (contract through Take2 Consulting)",
+    "company": "BankUnited",
+    "period": "Apr 2026 to Nov 2026",
+    "location": "Miami Lakes, FL (hybrid)",
     "bullets": [
-      "Built backend integrations for a banking platform."
-    ]
-  },
-  {
-    "role": "Senior Backend Engineer",
-    "company": "MahiGaming",
-    "period": "Jan 2025 – 2026",
-    "location": "Deerfield Beach, FL",
-    "bullets": [
-      "I wrote tools to check game behavior and moved simulations into Linux containers so we could run them in CI. I also worked on desktop tools in WPF and Avalonia."
+      "I led development of AMA, the application BankUnited staff used to request changes to account products and interest rates. I designed the C# and .NET backend with a solutions architect and built the permissions that determined who could submit, review, approve or send a request back for corrections.",
+      "I integrated AMA with the Fiserv API and a UiPath bot that entered approved changes in Fiserv Signature. I also built a shared React component library and mentored the four engineers who took over AMA."
     ]
   },
   {
     "role": "Backend Engineer",
+    "company": "MahiGaming",
+    "period": "Jan 2025 to Feb 2026",
+    "location": "Boca Raton, FL",
+    "bullets": [
+      "I built C# and ASP.NET Core services for the Quantum engine and tools to check the math behind casino games before certification. I redesigned Veyron PlayCheck so developers could add audit checks as plugins and moved simulations into Docker containers on Linux."
+    ]
+  },
+  {
+    "role": "Software Developer & IT Specialist",
     "company": "Affordable Lock & Security",
-    "period": "Feb 2024 – Dec 2024",
-    "location": "Orlando, FL",
+    "period": "Feb 2024 to Dec 2024",
+    "location": "Florida",
     "bullets": [
-      "Built dispatch, scheduling and quoting APIs and the SQL Server queries behind them."
+      "I built the shop’s online store with C#, Blazor and SQLite. I connected it to the point of sale system so a sale at the counter would update the stock available online. I also built a warehouse inventory dashboard and provided IT support."
     ]
   },
   {
-    "role": "Full Stack Engineer",
-    "company": "Coppei",
-    "period": "Jul 2022 – Jan 2024",
-    "location": "Seattle, WA (Remote)",
+    "role": "Personal projects",
+    "company": "Independent Software Development",
+    "period": "Jan 2023 to Dec 2023",
     "bullets": [
-      "Worked on reporting, access control and Azure DevOps deployments for an internal admin tool."
+      "I built a React and TypeScript portfolio and a camera system for Turn-Stronger in Haxe. Guided projects included a C# desktop app in WPF and a social feed that only accepted emoji."
     ]
   },
   {
-    "role": "Haxe / Graphics Engineer",
+    "role": "Haxe Developer",
     "company": "Sandbox Network",
-    "period": "Feb 2019 – Jul 2022",
-    "location": "Seattle, WA (Remote)",
+    "period": "Mar 2021 to Jul 2022",
+    "location": "Remote",
     "bullets": [
-      "Tracked down CPU and GPU bottlenecks in the game engine and built tools to diagnose slow visual effects."
+      "ActionScript 3 was the first language I learned. Years later, I ported Poptropica islands from ActionScript 3 to Haxe and OpenFL as the game moved off Flash. I worked on the mobile port and implemented native purchases with the team for the App Store and Google Play."
     ]
   }
 ]
