@@ -5,6 +5,17 @@ declare global {
       targetId: string,
       config?: Record<string, any>
     ) => void;
+    naxeTrack?: (
+      eventName: string,
+      opts?: {
+        label?: string;
+        href?: string;
+        value?: number;
+        props?: Record<string, any>;
+        immediate?: boolean;
+        beacon?: boolean;
+      }
+    ) => void;
   }
 }
 
@@ -13,8 +24,29 @@ export const GA_MEASUREMENT_ID =
 
 // Track custom events
 export const trackEvent = (eventName: string, parameters?: Record<string, any>) => {
-  if (typeof window !== "undefined" && window.gtag) {
+  if (typeof window === "undefined") {
+    return;
+  }
+  if (window.gtag) {
     window.gtag("event", eventName, parameters);
+  }
+  // Forward app-level events (e.g. section_view) to naxe-insights; link clicks
+  // are already captured automatically by insights.naxe.dev/t.js.
+  if (
+    window.naxeTrack &&
+    eventName !== "project_click" &&
+    eventName !== "outbound_link"
+  ) {
+    const label =
+      typeof parameters?.section_name === "string"
+        ? parameters.section_name
+        : typeof parameters?.label === "string"
+          ? parameters.label
+          : undefined;
+    window.naxeTrack(eventName, {
+      label,
+      props: parameters,
+    });
   }
 };
 

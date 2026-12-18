@@ -1,15 +1,17 @@
 'use client';
 
 import { GoogleAnalytics } from '@next/third-parties/google';
+import Script from 'next/script';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { GA_MEASUREMENT_ID } from '@/lib/analytics';
 import { AnalyticsClient } from './AnalyticsClient';
 
 // App policy pages promise no tracking. They are only reached from outside
-// (App Store, email), so a fresh load never includes Google Analytics.
+// (App Store, email), so a fresh load never includes analytics.
 const UNTRACKED_PREFIXES = ['/aura-gainz/'];
-const TRACKED_HOSTS = ['naxe.dev', 'naxecode.github.io'];
+const TRACKED_HOSTS = ['naxe.dev', 'www.naxe.dev', 'naxecode.github.io'];
+const CF_WEB_ANALYTICS_TOKEN = 'cb3377c0f4474cebaa1bc8d462b1b14a';
 
 export function Analytics() {
   const pathname = usePathname() ?? '';
@@ -48,6 +50,15 @@ export function Analytics() {
   return (
     <>
       <GoogleAnalytics gaId={GA_MEASUREMENT_ID} />
+      <Script
+        src="https://insights.naxe.dev/t.js"
+        strategy="afterInteractive"
+      />
+      <Script
+        src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon={JSON.stringify({ token: CF_WEB_ANALYTICS_TOKEN })}
+        strategy="afterInteractive"
+      />
       <AnalyticsClient />
     </>
   );
