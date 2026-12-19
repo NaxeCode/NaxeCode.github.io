@@ -3,7 +3,7 @@ import { loadExperience } from '@/lib/data-loader';
 export const metadata = {
   title: 'Background | Aladdin Ali',
   description:
-    'My work at BankUnited, MahiGaming, Affordable Lock and Sandbox Network.',
+    'My engineering work for banks, game studios and small businesses, including independent software projects.',
 };
 
 export default function AboutPage() {
