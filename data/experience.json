@@ -28,11 +28,12 @@
     ]
   },
   {
-    "role": "Personal projects",
-    "company": "Independent Software Development",
-    "period": "Jan 2023 to Dec 2023",
+    "role": "Independent Software Engineer (project-based)",
+    "company": "Small business contracts",
+    "period": "2021 to 2023",
     "bullets": [
-      "I built a React and TypeScript portfolio and a camera system for Turn-Stronger in Haxe. Guided projects included a C# desktop app in WPF and a social feed that only accepted emoji."
+      "I took on individual software projects for small businesses. I built the Lawn Basics website with Gatsby and TypeScript and helped build software for custom apparel makers, artists and restaurants.",
+      "For a custom shirt shop, I adapted the storefront for phones. Shoppers could browse photos and prices from DatoCMS and add items to their cart with Snipcart."
     ]
   },
   {
