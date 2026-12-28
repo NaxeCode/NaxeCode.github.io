@@ -7,7 +7,7 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
       <header>
         <h1>{study.name}</h1>
         <p>{study.summary}</p>
-        <a href={study.lab}>{study.action}</a>
+        <a href={study.lab} data-track="project_click" data-track-label={`${study.name} - Lab`}>{study.action}</a>
       </header>
       <figure className="case-visual">
         <StudyVisual study={study} />
@@ -26,7 +26,7 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
         <section key={section.title}>
           <h2>{section.title}</h2>
           <p>{section.body}</p>
-          {section.link && <a href={section.link.href}>{section.link.label}</a>}
+          {section.link && <a href={section.link.href} data-track="project_click" data-track-label={`${study.name} - ${section.link.label}`}>{section.link.label}</a>}
         </section>
       ))}
       {study.sources.length > 0 && (
@@ -35,7 +35,7 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
           <ul className="sources">
             {study.sources.map(source => (
               <li key={source.href}>
-                <a href={source.href}>{source.title}</a>
+                <a href={source.href} data-track="project_click" data-track-label={`${study.name} - ${source.title}`}>{source.title}</a>
                 <p>{source.detail}</p>
               </li>
             ))}

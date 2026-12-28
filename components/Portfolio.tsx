@@ -5,7 +5,7 @@ import type { CaseStudy } from '@/lib/case-studies';
 export function StudyVisual({ study }: { study: CaseStudy }) {
   if (study.slug === 'frame-triage') return <FrameComparison />;
   return (
-    <a href={study.lab} aria-label={`Open the ${study.name} demo`}>
+    <a href={study.lab} data-track="project_click" data-track-label={`${study.name} - Lab image`} aria-label={`Open the ${study.name} demo`}>
       <Image
         className="study-shot"
         src={study.image!}
