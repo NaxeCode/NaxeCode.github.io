@@ -19,6 +19,8 @@ async function startReplay() {
   if (started || !visit || window.__naxeIsOwner || !REPLAY_HOSTS.includes(window.location.hostname)) return;
   started = true;
   const { default: posthog } = await import('posthog-js');
+  // Bundled here because content blockers drop PostHog's separate recorder file.
+  await import('posthog-js/dist/posthog-recorder');
   posthog.init(POSTHOG_KEY, {
     api_host: 'https://e.naxe.dev/ph',
     ui_host: 'https://us.posthog.com',
