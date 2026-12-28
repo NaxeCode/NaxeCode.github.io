@@ -23,8 +23,8 @@ export default function ProjectsPage() {
       <ul className="project-list">
         {projects.map(project => (
           <li key={project.slug}>
-            <Link href={`/projects/${project.slug}/`}>{project.name}</Link>
-            <a className="demo-link" href={project.demo}>{project.action}</a>
+            <Link href={`/projects/${project.slug}/`} data-track="project_click" data-track-label={project.name}>{project.name}</Link>
+            <a className="demo-link" href={project.demo} data-track="project_click" data-track-label={`${project.name} - Demo`}>{project.action}</a>
           </li>
         ))}
       </ul>
@@ -32,7 +32,7 @@ export default function ProjectsPage() {
       <ul className="project-list">
         {otherProjects.map(project => (
           <li key={project.slug}>
-            <Link href={`/projects/${project.slug}/`}>{project.title}</Link>
+            <Link href={`/projects/${project.slug}/`} data-track="project_click" data-track-label={project.title}>{project.title}</Link>
             <span>{project.summary}</span>
           </li>
         ))}

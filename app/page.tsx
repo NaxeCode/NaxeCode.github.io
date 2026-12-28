@@ -19,8 +19,8 @@ export default function HomePage() {
           {selectedProjects.map(project => (
             <li key={project.slug}>
               {project.openLab
-                ? <a href={project.demo}>{project.name}</a>
-                : <Link href={`/projects/${project.slug}/`}>{project.name}</Link>}
+                ? <a href={project.demo} data-track="project_click" data-track-label={`${project.name} - Lab`}>{project.name}</a>
+                : <Link href={`/projects/${project.slug}/`} data-track="project_click" data-track-label={project.name}>{project.name}</Link>}
               <span>{project.description}</span>
             </li>
           ))}
