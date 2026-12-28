@@ -12,7 +12,7 @@ export default function ContactPage() {
       <header className="page-intro">
         <h1>Email me</h1>
       </header>
-      <a className="contact-address" href={`mailto:${contact.email}`}>
+      <a className="contact-address" data-track="contact_click" data-track-label="Email" href={`mailto:${contact.email}`}>
         {contact.email}
       </a>
     </div>

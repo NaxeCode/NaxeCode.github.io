@@ -5,7 +5,7 @@ import "./globals.css";
 import "./portfolio.css";
 import Header from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import { Analytics } from "@/components/Analytics";
+import { PortfolioTelemetry } from "@/components/PortfolioTelemetry";
 import copyData from "@/data/copy.json";
 
 export const viewport: Viewport = {
@@ -48,7 +48,7 @@ export default function RootLayout({
         <a href="#main-content" className="skip-to-content">
           Skip to content
         </a>
-        <Analytics />
+        <PortfolioTelemetry />
         <div id="app-root">
           <Header />
           <main id="main-content" tabIndex={-1}>

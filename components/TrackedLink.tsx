@@ -1,9 +1,5 @@
-"use client";
-
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { trackOutboundLink, trackProjectClick } from "@/lib/analytics";
-import { withOutboundUtm } from "@/lib/utm";
 
 type BaseProps = {
   className?: string;
@@ -23,29 +19,19 @@ type OutboundLinkProps = BaseProps & {
   rel?: string;
 };
 
-export function ProjectLink({ href, slug, title, className, children }: ProjectLinkProps) {
+// The click listener in v.js reads these attributes.
+export function ProjectLink({ href, title, className, children }: ProjectLinkProps) {
   return (
-    <Link
-      href={href}
-      className={className}
-      onClick={() => trackProjectClick(slug, title)}
-      prefetch={false}
-    >
+    <Link href={href} className={className} prefetch={false} data-track="project_click" data-track-label={title}>
       {children}
     </Link>
   );
 }
 
+// Without data-track, v.js sorts the click by destination: profile, project or outbound.
 export function OutboundLink({ href, label, className, target = "_blank", rel = "noreferrer", children }: OutboundLinkProps) {
-  const trackedHref = withOutboundUtm(href, label);
   return (
-    <a
-      href={trackedHref}
-      target={target}
-      rel={rel}
-      className={className}
-      onClick={() => trackOutboundLink(href, label)}
-    >
+    <a href={href} target={target} rel={rel} className={className} data-track-label={label}>
       {children}
     </a>
   );

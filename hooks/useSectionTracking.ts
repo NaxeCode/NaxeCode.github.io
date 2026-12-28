@@ -39,10 +39,7 @@ export function useSectionTracking(options: UseSectionTrackingOptions) {
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting && !hasTracked.current) {
-            trackEvent('section_view', {
-              section_id: sectionId,
-              page: window.location.pathname,
-            });
+            trackEvent('section_view', sectionId);
             hasTracked.current = true;
             observer.disconnect();
           }
