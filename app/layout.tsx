@@ -9,7 +9,7 @@ import { PortfolioTelemetry } from "@/components/PortfolioTelemetry";
 import copyData from "@/data/copy.json";
 
 export const viewport: Viewport = {
-  themeColor: "#fafaf8",
+  themeColor: "#F8FAFC",
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     siteName: copyData.site.brand,
     locale: "en_US",
     type: "website",
-    images: [{ url: "/og.png", width: 1280, height: 640, alt: "Aladdin Ali, software engineer. naxe.dev" }],
+    images: [{ url: "/cards/efvet-og.jpg", width: 1200, height: 750, alt: "efvet migration check by Aladdin Ali" }],
   },
   twitter: {
     card: "summary_large_image",
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     description: copyData.site.ogDescription,
     site: "@NaxeDev",
     creator: "@NaxeDev",
-    images: ["/og.png"],
+    images: ["/cards/efvet-og.jpg"],
   },
 };
 

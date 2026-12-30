@@ -1,8 +1,11 @@
 {
-  "upstream": "https://github.com/NaxeCode/Photon-Trail/tree/553b14491c1103eb7dc2d07ceecf755b986883b0/app/demo",
+  "upstream": "https://github.com/NaxeCode/clearledger/tree/c60e105b9428dbe5545f5f15bad047553b163d1f/app/demo",
   "modifications": "The portfolio adds navigation and its stylesheet to index.html.",
   "license": "UPSTREAM-LICENSE.txt",
   "sourceSha256": {
-    "index.html": "a93b178918a7144e1daf8926acf99c9514c82d43c27259241b0251953d6a7cd5"
+    "index.html": "a123f961b78230af028585024a52574a96cdf0da40a8c8694cc5035338609f87"
+  },
+  "servedSha256": {
+    "index.html": "12b5865aa0b00fbffbc4ac202de94a737c0617783e33af3360dfd03d798920f3"
   }
 }

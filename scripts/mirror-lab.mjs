@@ -25,7 +25,7 @@ const labs = {
     assets: /^[-a-z0-9]+\.(json|png)$/,
   },
   'photon-trail': { project: 'photon-trail', files: ['index.html'] },
-  'cosmic-digest': { project: 'cosmic-digest', files: ['index.html', 'report.json'] },
+  'cosmic-digest': { project: 'ephemeris-digest', files: ['index.html', 'report.json'] },
   'lmms-session': {
     project: 'lmms-nebula',
     files: [
@@ -72,11 +72,13 @@ await mkdir(publicLabs, { recursive: true });
 const staging = await mkdtemp(join(publicLabs, '.sync-'));
 const next = join(staging, 'next');
 const previous = join(staging, 'previous');
-const records = {};
+const sourceSha256 = {};
+const servedSha256 = {};
+const sha256 = data => createHash('sha256').update(data).digest('hex');
 try {
   for (const name of paths) {
     const data = await readFile(join(directory, name));
-    records[name] = createHash('sha256').update(data).digest('hex');
+    sourceSha256[name] = sha256(data);
     let output = data;
     if (name === 'index.html') {
       const nav = `<div class="naxe-lab-context" role="navigation" aria-label="Portfolio navigation"><a href="/">Aladdin Ali</a><span aria-hidden="true">/</span><a href="/projects/">Engineering work</a><a class="naxe-case-link" href="/projects/${lab.project}/">Project notes <span aria-hidden="true">↗</span></a></div>`;
@@ -92,6 +94,7 @@ try {
         .replace(/<\/head>/i, '<link rel="stylesheet" href="../portfolio-nav.css"></head>')
         .replace(/<body(?:\s[^>]*)?>/i, (tag) => tag + nav);
     }
+    servedSha256[name] = output === data ? sourceSha256[name] : sha256(output);
     await mkdir(dirname(join(next, name)), { recursive: true });
     await writeFile(join(next, name), output);
   }
@@ -104,7 +107,8 @@ try {
         upstream,
         modifications: 'The portfolio adds navigation and its stylesheet to index.html.',
         license: 'UPSTREAM-LICENSE.txt',
-        sourceSha256: records,
+        sourceSha256,
+        servedSha256,
       },
       null,
       2,

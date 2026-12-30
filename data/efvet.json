@@ -1,0 +1,198 @@
+{
+  "label": "Recorded CLI output from efvet 0.1.0",
+  "scenarios": [
+    {
+      "id": "unsafe",
+      "label": "Unsafe migration",
+      "exitCode": 1,
+      "findings": [
+        {
+          "ruleId": "EF010",
+          "severity": "error",
+          "filePath": "examples/unsafe/20261201_Cleanup.sql",
+          "line": 1,
+          "column": 1,
+          "message": "This statement can remove data or modify every row in a table.",
+          "suggestion": "Scope writes with WHERE. For intentional removals, verify backups and isolate the operation.",
+          "snippet": "TRUNCATE TABLE StagingImports;",
+          "direction": "Sql"
+        },
+        {
+          "ruleId": "EF010",
+          "severity": "error",
+          "filePath": "examples/unsafe/20261201_Cleanup.sql",
+          "line": 2,
+          "column": 1,
+          "message": "This statement can remove data or modify every row in a table.",
+          "suggestion": "Scope writes with WHERE. For intentional removals, verify backups and isolate the operation.",
+          "snippet": "UPDATE Accounts SET StatusCode = 0;",
+          "direction": "Sql"
+        },
+        {
+          "ruleId": "EF001",
+          "severity": "error",
+          "filePath": "examples/unsafe/20261201_Cleanup.sql",
+          "line": 3,
+          "column": 22,
+          "message": "Older application instances may still read or write the dropped column.",
+          "suggestion": "Deploy code that stops using the column, drain older instances, then drop it.",
+          "snippet": "ALTER TABLE Accounts DROP COLUMN LegacyCode;",
+          "direction": "Sql"
+        },
+        {
+          "ruleId": "EF010",
+          "severity": "error",
+          "filePath": "examples/unsafe/20261201_Cleanup.sql",
+          "line": 3,
+          "column": 22,
+          "message": "This statement can remove data or modify every row in a table.",
+          "suggestion": "Scope writes with WHERE. For intentional removals, verify backups and isolate the operation.",
+          "snippet": "ALTER TABLE Accounts DROP COLUMN LegacyCode;",
+          "direction": "Sql"
+        },
+        {
+          "ruleId": "EF013",
+          "severity": "info",
+          "filePath": "examples/unsafe/20261201_DropAndRename.cs",
+          "line": 5,
+          "column": 5,
+          "message": "The migration changes the schema but Down has no rollback steps.",
+          "suggestion": "Implement Down or document the recovery plan for an irreversible migration.",
+          "snippet": "protected override void Up(MigrationBuilder migrationBuilder)",
+          "direction": "Up"
+        },
+        {
+          "ruleId": "EF014",
+          "severity": "warning",
+          "filePath": "examples/unsafe/20261201_DropAndRename.cs",
+          "line": 5,
+          "column": 5,
+          "message": "Removing the old schema during expansion leaves no overlap for older instances.",
+          "suggestion": "Deploy the additive migration first. Remove the old schema after every caller has switched.",
+          "snippet": "protected override void Up(MigrationBuilder migrationBuilder)",
+          "direction": "Up"
+        },
+        {
+          "ruleId": "EF001",
+          "severity": "error",
+          "filePath": "examples/unsafe/20261201_DropAndRename.cs",
+          "line": 7,
+          "column": 9,
+          "message": "Older application instances may still read or write the dropped column.",
+          "suggestion": "Deploy code that stops using the column, drain older instances, then drop it.",
+          "snippet": "migrationBuilder.DropColumn(name: \"LegacyStatus\", table: \"Accounts\");",
+          "direction": "Up"
+        },
+        {
+          "ruleId": "EF003",
+          "severity": "error",
+          "filePath": "examples/unsafe/20261201_DropAndRename.cs",
+          "line": 8,
+          "column": 9,
+          "message": "Running queries still refer to the old column name.",
+          "suggestion": "Add a new column, write to both, backfill, then switch readers before removing the old one.",
+          "snippet": "migrationBuilder.RenameColumn(name: \"State\", table: \"Accounts\", newName: \"Status\");",
+          "direction": "Up"
+        },
+        {
+          "ruleId": "EF005",
+          "severity": "error",
+          "filePath": "examples/unsafe/20261201_DropAndRename.cs",
+          "line": 9,
+          "column": 9,
+          "message": "Existing rows have no value for the new required column.",
+          "suggestion": "Use a constant default or add a nullable column and backfill before enforcing NOT NULL.",
+          "snippet": "migrationBuilder.AddColumn<int>(name: \"StatusCode\", table: \"Accounts\", nullable: false);",
+          "direction": "Up"
+        },
+        {
+          "ruleId": "EF007",
+          "severity": "warning",
+          "filePath": "examples/unsafe/20261201_DropAndRename.cs",
+          "line": 10,
+          "column": 9,
+          "message": "Building this index can block writes while the database scans the table.",
+          "suggestion": "Use WITH (ONLINE = ON) where supported or CREATE INDEX CONCURRENTLY outside a PostgreSQL transaction.",
+          "snippet": "migrationBuilder.CreateIndex(\"IX_Accounts_StatusCode\", \"Accounts\", \"StatusCode\");",
+          "direction": "Up"
+        }
+      ]
+    },
+    {
+      "id": "safe",
+      "label": "Safe expand and contract",
+      "exitCode": 0,
+      "findings": [
+        {
+          "ruleId": "EF001",
+          "severity": "info",
+          "filePath": "examples/safe/20261202_ExpandStatusColumn.cs",
+          "line": 16,
+          "column": 9,
+          "message": "Older application instances may still read or write the dropped column.",
+          "suggestion": "Deploy code that stops using the column, drain older instances, then drop it.",
+          "snippet": "migrationBuilder.DropColumn(\"StatusCode\", \"Accounts\");",
+          "direction": "Down"
+        },
+        {
+          "ruleId": "EF001",
+          "severity": "info",
+          "filePath": "examples/safe/20261202_ExpandStatusColumn.cs",
+          "line": 17,
+          "column": 9,
+          "message": "Older application instances may still read or write the dropped column.",
+          "suggestion": "Deploy code that stops using the column, drain older instances, then drop it.",
+          "snippet": "migrationBuilder.DropColumn(\"Status\", \"Accounts\");",
+          "direction": "Down"
+        }
+      ]
+    }
+  ],
+  "sources": {
+    "examples/unsafe/20261201_Cleanup.sql": [
+      "TRUNCATE TABLE StagingImports;",
+      "UPDATE Accounts SET StatusCode = 0;",
+      "ALTER TABLE Accounts DROP COLUMN LegacyCode;"
+    ],
+    "examples/unsafe/20261201_DropAndRename.cs": [
+      "using Microsoft.EntityFrameworkCore.Migrations;",
+      "",
+      "public partial class DropAndRename : Migration",
+      "{",
+      "    protected override void Up(MigrationBuilder migrationBuilder)",
+      "    {",
+      "        migrationBuilder.DropColumn(name: \"LegacyStatus\", table: \"Accounts\");",
+      "        migrationBuilder.RenameColumn(name: \"State\", table: \"Accounts\", newName: \"Status\");",
+      "        migrationBuilder.AddColumn<int>(name: \"StatusCode\", table: \"Accounts\", nullable: false);",
+      "        migrationBuilder.CreateIndex(\"IX_Accounts_StatusCode\", \"Accounts\", \"StatusCode\");",
+      "    }",
+      "",
+      "    protected override void Down(MigrationBuilder migrationBuilder)",
+      "    {",
+      "    }",
+      "}"
+    ],
+    "examples/safe/20261202_ExpandStatusColumn.cs": [
+      "using Microsoft.EntityFrameworkCore.Migrations;",
+      "",
+      "public partial class ExpandStatusColumn : Migration",
+      "{",
+      "    protected override void Up(MigrationBuilder migrationBuilder)",
+      "    {",
+      "        // Keep State and LegacyStatus until all readers have switched to the new columns.",
+      "        migrationBuilder.AddColumn<string>(",
+      "            name: \"Status\", table: \"Accounts\", maxLength: 32, nullable: true);",
+      "        migrationBuilder.AddColumn<int>(",
+      "            name: \"StatusCode\", table: \"Accounts\", nullable: true);",
+      "    }",
+      "",
+      "    protected override void Down(MigrationBuilder migrationBuilder)",
+      "    {",
+      "        migrationBuilder.DropColumn(\"StatusCode\", \"Accounts\");",
+      "        migrationBuilder.DropColumn(\"Status\", \"Accounts\");",
+      "    }",
+      "}"
+    ]
+  },
+  "explain": "EF003 (Error): Renaming a column\nRunning queries still refer to the old column name.\nRemediation: Add a new column, write to both, backfill, then switch readers before removing the old one."
+}
