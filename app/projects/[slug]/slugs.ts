@@ -4,8 +4,9 @@ export const LEGACY_SLUG_MAP = new Map<string, Slug>([
   ['cosmic-digest', 'ephemeris-digest'],
   ['feedbrief', 'ephemeris-digest'],
   ['clearledger', 'photon-trail'],
-  ['watchlog', 'sidereal-shelf'],
-  ['stargazers-cosmic-watchlist', 'sidereal-shelf'],
+  ['watchlog', 'cosmic-watchlist'],
+  ['sidereal-shelf', 'cosmic-watchlist'],
+  ['stargazers-cosmic-watchlist', 'cosmic-watchlist'],
 ]);
 
 export function resolveSlug(requested: string) {
