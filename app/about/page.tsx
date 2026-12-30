@@ -13,7 +13,7 @@ export default function AboutPage() {
       <header className="page-intro">
         <h1>About me</h1>
         <p>
-          I work mostly in C#, .NET and React. I’m particularly interested in how engineers can use AI to build software while maintaining control over its quality and behavior.
+          I’m a software engineer in South Florida. I’ve built software for banks, game studios and small businesses, mostly in C#, .NET and React.
         </p>
       </header>
       <section className="career-list" id="experience">

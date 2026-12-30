@@ -9,5 +9,13 @@
     "physics.mjs": "b97a66a1129612bd60614c85a29de2663221c7bab74635d704ffaaf919d634d3",
     "scene.mjs": "aae284e11742cd0c29b83311815bc916ac05a8984f685ac3f5ef215c26ea766a",
     "benchmark.json": "dac3cffbac1b615bd28e86af881c4cfc138e7a98d232fe4d2b0b671d5404d6fc"
+  },
+  "servedSha256": {
+    "index.html": "caa0c66166fc40f773af8b5bd4233e2368469ff8f7a71ec10e53c09869b4d480",
+    "app.mjs": "9efc5d7262aecb654c3b69767ec9878ad4ba059672da6cdf9faedede0c2abff8",
+    "style.css": "44a01367b0d279ab114e91850e3fbc54b8b71f78b84770ff5bf0183efff5f32d",
+    "physics.mjs": "b97a66a1129612bd60614c85a29de2663221c7bab74635d704ffaaf919d634d3",
+    "scene.mjs": "aae284e11742cd0c29b83311815bc916ac05a8984f685ac3f5ef215c26ea766a",
+    "benchmark.json": "dac3cffbac1b615bd28e86af881c4cfc138e7a98d232fe4d2b0b671d5404d6fc"
   }
 }

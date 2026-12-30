@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-const TITLE = "Aura Gainz - Support";
+const TITLE = "Aura Gainz | Support";
 const DESCRIPTION = "Get help with Aura Gainz for iPhone and Apple Watch.";
 const PAGE_URL = "https://naxe.dev/aura-gainz/support/";
 

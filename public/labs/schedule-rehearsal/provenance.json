@@ -11,5 +11,15 @@
     "receipts/overnight.json": "250d0abe1582f0c3a24edb5b0448ff2800d763212f84ef9405feb7988d2b005b",
     "receipts/edit.json": "48d37d1c1d240c3c79fc72f5813b084bc4596dc031dda0f4cf0341ccac36a085",
     "receipts/controls.json": "96a0296dce23e4b8c4109408705a182afb5521f25294f5c4aac43485528c1235"
+  },
+  "servedSha256": {
+    "index.html": "c8f8e0274e881b8ee7a15055dba83f6e1af15de7bc97e90960196eacc18178cb",
+    "app.js": "8bd7f83b1eace874a7bcadd4a4205bf57edf40a9937d0c4720c5e2221f5da467",
+    "style.css": "3e21378df71cdd9d06b6b432173aab389b2e11ee81729f4ddf307a6bf209ee9f",
+    "NOTICE.txt": "951bc25c4f19e79db95389c1723824b37af8c9e6c6023ca2645aa746e9b77cea",
+    "receipts/morning.json": "2e4d1955eab29631ee6c8d78c3514a9b1e00b5a7e25bf4b6b68925ea9cf91573",
+    "receipts/overnight.json": "250d0abe1582f0c3a24edb5b0448ff2800d763212f84ef9405feb7988d2b005b",
+    "receipts/edit.json": "48d37d1c1d240c3c79fc72f5813b084bc4596dc031dda0f4cf0341ccac36a085",
+    "receipts/controls.json": "96a0296dce23e4b8c4109408705a182afb5521f25294f5c4aac43485528c1235"
   }
 }

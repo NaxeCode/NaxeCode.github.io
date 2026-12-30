@@ -2,7 +2,7 @@
 
 import Script from 'next/script';
 import { usePathname } from 'next/navigation';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 
 // App policy pages promise no tracking. They are only reached from outside
 // (App Store, email), so a fresh load never includes telemetry.
@@ -13,8 +13,8 @@ const POSTHOG_KEY = process.env.NEXT_PUBLIC_POSTHOG_KEY || 'phc_BmC8f5yMjjndVbGk
 
 let started = false;
 
-// Runs after v.js, which settles the owner opt-out and the résumé link first.
-async function startReplay() {
+// Keep the replay bundle out of local exports, including its dynamic imports.
+const startReplay = process.env.NEXT_PUBLIC_PAGES_BUILD === 'true' ? async () => {
   const visit = window.naxeInsights;
   if (started || !visit || window.__naxeIsOwner || !REPLAY_HOSTS.includes(window.location.hostname)) return;
   started = true;
@@ -36,10 +36,12 @@ async function startReplay() {
       window.posthog = client;
     },
   });
-}
+} : undefined;
 
 export function PortfolioTelemetry() {
   const pathname = usePathname() ?? '';
+  const [publicSite, setPublicSite] = useState(false);
+  useEffect(() => setPublicSite(REPLAY_HOSTS.includes(window.location.hostname)), []);
   const untracked = UNTRACKED_PREFIXES.some((prefix) => pathname.startsWith(prefix));
 
   // Leave untracked pages with a full page load. A client-side transition
@@ -64,6 +66,6 @@ export function PortfolioTelemetry() {
     return () => document.removeEventListener('click', onClick, true);
   }, [untracked]);
 
-  if (untracked || process.env.NODE_ENV !== 'production') return null;
+  if (!publicSite || untracked || !startReplay) return null;
   return <Script src="https://e.naxe.dev/v.js" strategy="afterInteractive" onReady={() => void startReplay().catch(() => {})} />;
 }

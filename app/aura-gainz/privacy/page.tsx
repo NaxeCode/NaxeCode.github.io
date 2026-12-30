@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-const TITLE = "Aura Gainz - Privacy Policy";
+const TITLE = "Aura Gainz | Privacy Policy";
 const DESCRIPTION = "How Aura Gainz handles your workout and health data.";
 const PAGE_URL = "https://naxe.dev/aura-gainz/privacy/";
 
@@ -46,17 +46,17 @@ export default function AuraGainzPrivacyPage() {
             you from logging workouts.
           </li>
           <li>
-            Conversations with the in-app coach are processed on your device by Apple&apos;s
-            on-device models and stored only on that device.
+            Apple&apos;s models process conversations with the coach on your device.
+            The app stores those conversations only on that device.
           </li>
         </ul>
 
         <h2 className="pt-4 text-xl font-semibold text-foreground">What the app does not do</h2>
         <ul className="list-disc space-y-2 pl-6">
-          <li>No account or sign-up.</li>
+          <li>No account or registration.</li>
           <li>No advertising, tracking, or advertising identifier.</li>
-          <li>No analytics or third-party SDKs that collect data.</li>
-          <li>No developer-run server or database. Nothing you enter is sent to the developer.</li>
+          <li>No analytics or SDKs from other companies that collect data.</li>
+          <li>The developer runs no server or database and receives nothing you enter.</li>
         </ul>
 
         <h2 className="pt-4 text-xl font-semibold text-foreground">Exports</h2>
