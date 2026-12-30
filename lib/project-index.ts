@@ -1,21 +1,27 @@
-import { getStudy } from '@/lib/case-studies';
-import { getProjectBySlug } from '@/lib/data-loader';
+import { loadProjects } from '@/lib/data-loader';
 
-function feature(slug: string, description: string, openLab = false) {
-  const study = getStudy(slug);
-  const project = study ? undefined : getProjectBySlug(slug);
-  const name = study?.name ?? project?.title;
-  const demo = study?.lab ?? project?.demo;
-  if (!name || !demo) throw new Error(`Missing featured project or demo: ${slug}`);
+const projects = loadProjects();
 
-  return { slug, name, description, demo, action: study?.action ?? 'Open live site', openLab };
+function feature(slug: string, description?: string) {
+  const project = projects.find(item => item.slug === slug);
+  if (!project) throw new Error(`Missing project: ${slug}`);
+
+  return {
+    slug,
+    name: project.title,
+    description: description ?? project.summary,
+    openLab: false,
+    demo: project.demo ?? (project.sourcePublished ? project.github : undefined),
+    action: project.demo ? 'Live site' : 'GitHub',
+  };
 }
 
-// Both entry points use the same shortlist. Keep the full catalog on /projects/.
 export const selectedProjects = [
-  feature('photon-trail', 'Two $54.70 charges. Which one matches the receipt?', true),
-  feature('cosmic-digest', 'See how an AI quoted a report but missed the correction.'),
-  feature('stargazers-cosmic-watchlist', 'Keep track of what you watch, play and read.'),
-  feature('schedule-rehearsal', 'What happens to a 9 a.m. job when the clocks change?'),
-  feature('frame-triage', 'Find what changed between two renders.', true),
+  feature('efvet', 'Static linter that catches unsafe Entity Framework Core and SQL migrations before deployment.'),
+  feature('feedbrief', 'C# RSS briefing service with per source circuit breakers and an idempotent email outbox.'),
+  feature('clearledger', 'Bank transaction sync and receipt reconciliation built with Plaid, PostgreSQL, and Drizzle.'),
+  feature('watchlog', 'Media tracker for movies, games, and books with shareable URL filters.'),
+  feature('activitymux', 'Desktop app that switches your Discord status automatically based on running processes.'),
 ];
+
+export const portfolioProjects = [...selectedProjects, feature('minnen')];

@@ -27,10 +27,11 @@ export const STATUS_COLOR: Record<Status, string> = {
 type Entry = { band: Band; status: Status; tech: string; accent?: string };
 
 const REPOS: Record<string, Entry> = {
-  'Cosmic-Digest': { band: 'SYSTEMS', status: 'active', tech: '.NET' },
+  efvet: { band: 'TOOLS', status: 'active', tech: '.NET' },
+  feedbrief: { band: 'SYSTEMS', status: 'active', tech: '.NET' },
   pulse: { band: 'SYSTEMS', status: 'wip', tech: 'Next.js' },
-  'Photon-Trail': { band: 'SYSTEMS', status: 'wip', tech: 'Next.js' },
-  'Cosmic-Watchlist': { band: 'SYSTEMS', status: 'active', tech: 'Next.js' },
+  clearledger: { band: 'SYSTEMS', status: 'wip', tech: 'Next.js' },
+  watchlog: { band: 'SYSTEMS', status: 'active', tech: 'Next.js' },
   activitymux: { band: 'TOOLS', status: 'active', tech: 'Rust' },
   'jp-assist': { band: 'TOOLS', status: 'active', tech: 'Python' },
   'caelestia-shell-naxecode': { band: 'TOOLS', status: 'active', tech: 'Quickshell' },

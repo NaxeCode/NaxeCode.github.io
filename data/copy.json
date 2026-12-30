@@ -32,7 +32,7 @@
     "projects": {
       "label": "Projects",
       "heading": "Selected work",
-      "description": "Systems first, then the tools I use and the games I make. Every project links to its code; work in progress is marked.",
+      "description": "Backend services, developer tools, games, and interactive labs.",
       "actions": {
         "code": "Code",
         "details": "Details",
@@ -71,9 +71,9 @@
       "cta": "Go to About"
     },
     "projects": {
-      "eyebrow": "Updated flow",
-      "title": "Projects now live on the home page.",
-      "body": "I use anchor navigation for instant jumps. Head to Projects for selected work and links.",
+      "eyebrow": "Projects",
+      "title": "Software and interactive labs",
+      "body": "Read how each project works or try a demo in your browser.",
       "cta": "Go to Projects"
     },
     "contact": {

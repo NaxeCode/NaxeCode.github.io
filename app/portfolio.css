@@ -14,7 +14,7 @@
 .portfolio-shell a:focus-visible {
   text-decoration-color: currentColor;
 }
-.masthead nav, .home-links, .site-footer nav, .tour-downloads {
+.masthead nav, .home-links, .site-footer nav {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem 1.25rem;
@@ -22,7 +22,7 @@
 .masthead {
   padding-top: 2.25rem;
 }
-.masthead nav, .site-footer nav, .tour-downloads {
+.masthead nav, .site-footer nav {
   font-size: 0.875rem;
 }
 .masthead a:first-child {
@@ -90,21 +90,19 @@
   margin-top: 0.6rem;
 }
 .career-row { margin-block: 1.4rem; }
-.career-row h3, .transcript-row h3 { font-weight: 550; }
+.career-row h3 { font-weight: 550; }
 .career-row span, .sources p, figcaption { font-size: 0.875rem; }
 .career-row p { margin-top: 0.35rem; }
 .case-visual, .native-loop { margin-top: 1.5rem; }
 .case-visual figcaption { margin-top: 0.4rem; }
-.study-shot, .tour-section video {
+.study-shot {
   display: block;
   width: 100%;
   height: auto;
 }
-.sources li + li, .transcript-row { margin-top: 0.8rem; }
+.sources li + li { margin-top: 0.8rem; }
 .native-loop audio { margin-top: 0.35rem; max-width: 100%; }
-.tour-downloads { margin-block: 0.65rem; }
-.tour-transcript summary { width: fit-content; cursor: pointer; }
-.transcript-row h3 span { margin-right: 0.75rem; }
+.project-list .demo-link { font-size: 0.875rem; white-space: nowrap; }
 .frame-compare {
   position: relative;
   width: 100%;

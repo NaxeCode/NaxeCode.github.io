@@ -6,15 +6,16 @@ import { getProjectBySlug, loadCopy } from "@/lib/data-loader";
 import { OutboundLink } from "@/components/TrackedLink";
 import { IdentityRow } from "@/components/IdentityRow";
 import { getBrand } from "@/lib/brand";
+import { LEGACY_SLUG_MAP } from "./slugs";
 
-// Cosmic Watchlist keeps its screenshots on the detail page as a static pair (brand spec section 11, decision 3).
 const watchlistShots = [
-  { src: '/projects/landing-header.png', alt: 'Cosmic Watchlist landing page' },
-  { src: '/projects/demo-your-collection.png', alt: 'Cosmic Watchlist collection view' },
+  { src: '/projects/landing-header.png', alt: 'watchlog landing page' },
+  { src: '/projects/demo-your-collection.png', alt: 'watchlog collection view' },
 ];
 
 export default async function ProjectPage({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = await params;
+  const { slug: requested } = await params;
+  const slug = LEGACY_SLUG_MAP.get(requested) ?? requested;
   const study = getStudy(slug);
   if (study) return <CaseStudyPage study={study} />;
   const project = getProjectBySlug(slug);
@@ -30,7 +31,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
     { label: copy.projectsDetail.stack.database, items: project.stack?.database },
     { label: copy.projectsDetail.stack.tools, items: project.stack?.tools },
   ].filter((group) => group.items && group.items.length > 0);
-  const isWatchlist = project.slug === "stargazers-cosmic-watchlist";
+  const isWatchlist = project.slug === "watchlog";
 
   return (
     <div className="portfolio-shell archive-project">
@@ -41,18 +42,20 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             <span className="meta pt-2">{project.year}</span>
           </div>
           <p className="lead">{project.summary}</p>
-          <div className="flex flex-wrap gap-3">
-            {project.github && (
-              <OutboundLink href={project.github} label={`${project.title} - GitHub`} className="project-action">
-                {copy.projectsDetail.viewCode}
-              </OutboundLink>
-            )}
-            {project.demo && (
-              <OutboundLink href={project.demo} label={`${project.title} - Live Site`} className="project-action">
-                {copy.projectsDetail.liveSite}
-              </OutboundLink>
-            )}
-          </div>
+          {(project.demo || (project.sourcePublished && project.github)) && (
+            <div className="flex flex-wrap gap-3">
+              {project.sourcePublished && project.github && (
+                <OutboundLink href={project.github} label={`${project.title} GitHub`} className="project-action">
+                  {copy.projectsDetail.viewCode}
+                </OutboundLink>
+              )}
+              {project.demo && (
+                <OutboundLink href={project.demo} label={`${project.title} live site`} className="project-action">
+                  {copy.projectsDetail.liveSite}
+                </OutboundLink>
+              )}
+            </div>
+          )}
         </header>
 
         {isWatchlist && (
@@ -107,7 +110,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             <h2 className="eyebrow">Architecture</h2>
             <Image
               src="/projects/cosmic-watchlist-architecture.png"
-              alt="Cosmic Watchlist architecture diagram"
+              alt="watchlog architecture diagram"
               className="fade-quick w-full rounded-lg border border-border/60 object-cover"
               width={1200}
               height={675}

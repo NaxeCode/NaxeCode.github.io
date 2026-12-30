@@ -10,6 +10,7 @@ export const projectSchema = z.object({
   year: z.string(),
   featured: z.boolean().default(false),
   github: z.string().url().optional(),
+  sourcePublished: z.boolean().default(true),
   demo: z.string().url().optional(),
   demoType: z.enum(['video', 'iframe', 'images', 'none']).default('none'),
   demoUrl: z.string().optional(),
