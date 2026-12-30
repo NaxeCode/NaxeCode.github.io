@@ -69,7 +69,9 @@
 .archive-links { color: var(--secondary-ink); margin-top: 6px; font-size: .9375rem; }
 .notes { margin-block: 36px; }
 .notes section { display: grid; grid-template-columns: 29% minmax(0, 1fr); gap: 16px; padding-block: 26px; border-top: 1px solid var(--hairline); }
-.notes p, .reading-page p { max-width: 68ch; line-height: 1.7; overflow-wrap: anywhere; }
+.notes p, .notes ul, .reading-page p { max-width: 68ch; line-height: 1.7; overflow-wrap: anywhere; }
+.notes ul { list-style: disc; padding-inline-start: 1.2em; }
+.notes li + li { margin-top: .7em; }
 .notes code { font-size: .9em; }
 .native-loop { margin-top: 20px; }
 .native-loop audio { margin-top: 8px; max-width: 100%; }

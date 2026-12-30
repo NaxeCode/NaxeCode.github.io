@@ -16,7 +16,7 @@ async function recording(id, label, exitCode) {
 }
 
 const data = {
-  label: 'Recorded CLI output from efvet 0.1.0',
+  label: `Recorded CLI output from efvet ${await read('version.txt')}`,
   scenarios: [await recording('unsafe', 'Unsafe migration', 1), await recording('safe', 'Safe expand and contract', 0)],
   sources,
   explain: await read('explain-ef003.txt'),

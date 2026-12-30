@@ -10,6 +10,10 @@ const headings = [
   ['proof', 'Reproducible proof'], ['limit', 'What it does not do'],
 ] as const;
 
+function note(text: string) {
+  return text.split('`').map((part, i) => i % 2 ? <code key={i}>{part}</code> : part);
+}
+
 export default async function ProjectPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug: requested } = await params;
   const slug = resolveSlug(requested);
@@ -43,10 +47,15 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         </audio>
       </figure>}
       <div className="notes">
-        {headings.map(([key, title]) => <section key={key}>
-          <h2>{title}</h2>
-          <p>{project[key].split('`').map((part, i) => i % 2 ? <code key={i}>{part}</code> : part)}</p>
-        </section>)}
+        {headings.map(([key, title]) => {
+          const content = project[key];
+          return <section key={key}>
+            <h2>{title}</h2>
+            {Array.isArray(content)
+              ? <ul>{content.map(item => <li key={item}>{note(item)}</li>)}</ul>
+              : <p>{note(content)}</p>}
+          </section>;
+        })}
       </div>
     </article>
   );
