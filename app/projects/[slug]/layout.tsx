@@ -23,11 +23,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const project = getProjectBySlug(slug);
   if (!project) return {};
 
-  // Each repo's social card (`.github/brand/social-preview.png`) doubles as its OG image.
   const repo = project.github?.match(/^https:\/\/github\.com\/([^/]+\/[^/#?]+)/)?.[1];
-  const image = project.sourcePublished && repo
+  const image = project.thumbnail ?? (repo
     ? `https://raw.githubusercontent.com/${repo}/HEAD/.github/brand/social-preview.png`
-    : '/og.png';
+    : '/og.png');
   return {
     title: `${project.title} · Aladdin Ali`,
     description: project.summary,

@@ -11,7 +11,7 @@ function feature(slug: string, description?: string) {
     name: project.title,
     description: description ?? project.summary,
     openLab: false,
-    demo: project.demo ?? (project.sourcePublished ? project.github : undefined),
+    demo: project.demo ?? project.github,
     action: project.demo ? 'Live site' : 'GitHub',
   };
 }

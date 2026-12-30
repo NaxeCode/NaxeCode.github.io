@@ -61,7 +61,7 @@ export function ProjectsSection({ projects, copy }: Props) {
                 ))}
               </p>
               <div className="flex flex-wrap gap-x-5 gap-y-2 pt-1">
-                {project.sourcePublished && project.github && (
+                {project.github && (
                   <OutboundLink href={project.github} label={`${project.title} - GitHub`} className="link">
                     <Github className="h-4 w-4" />
                     {copy.actions.code}

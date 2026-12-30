@@ -42,9 +42,9 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             <span className="meta pt-2">{project.year}</span>
           </div>
           <p className="lead">{project.summary}</p>
-          {(project.demo || (project.sourcePublished && project.github)) && (
+          {(project.demo || project.github) && (
             <div className="flex flex-wrap gap-3">
-              {project.sourcePublished && project.github && (
+              {project.github && (
                 <OutboundLink href={project.github} label={`${project.title} GitHub`} className="project-action">
                   {copy.projectsDetail.viewCode}
                 </OutboundLink>
