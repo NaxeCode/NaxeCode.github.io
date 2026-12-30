@@ -46,7 +46,7 @@ export function ProjectCard({ slug, size = 'half' }: { slug: Slug; size?: Size }
       <div className="card-copy">
         <h2><a href={`/projects/${slug}/`} data-track="project_click" data-track-label={project.name}>{project.name}</a></h2>
         <p>{project.summary}</p>
-        {lead && <p className="result">The unsafe example returns 7 errors. The staged migration passes without suppressing a single rule.</p>}
+        {lead && <p className="result">176 tests passed. I reviewed 91 migrations from six public repositories. The explorer compares 7 errors in the unsafe example with none in the staged change.</p>}
         <p className="stack">{project.stack}</p>
         <Actions slug={slug} />
       </div>

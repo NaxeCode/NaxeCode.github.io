@@ -7,7 +7,7 @@ export type Project = {
   alt: string;
   problem: string;
   challenge: string;
-  proof: string;
+  proof: string | string[];
   limit: string;
 };
 
@@ -21,8 +21,12 @@ const catalog = {
     alt: 'efvet flags a rename, a dropped column and a required column in Accounts, then suggests a staged rollout.',
     problem: 'A migration can succeed while older copies of the application still query a column that just disappeared.',
     challenge: 'A new index on an empty table is different from one on a table that already serves traffic. The linter tracks tables created in the migration and reports rollback risks separately from changes that run during rollout.',
-    proof: 'Run `efvet check examples/unsafe` from the repository. The check exits with 7 errors. Run `efvet check examples/safe` to see the staged change pass with 2 rollback notes and no suppressions.',
-    limit: 'The check never connects to a database. It cannot measure lock times or resolve every piece of SQL built at runtime. The explorer shows recorded results.',
+    proof: [
+      'I reviewed 91 migrations from six public repositories at pinned commits. In that sample, false positives fell from 48 to 0. Version 0.2.0 removed 22 by default and another 26 when I selected the SQLite dialect for Jellyfin.',
+      'In PGlite, PostgreSQL rewrote the table when I narrowed a `varchar` column but kept the same file when I widened it. A `NOT VALID` check rejected new violations while an existing violation still prevented validation.',
+      'All 176 tests passed. Run `efvet check examples/unsafe` to see 7 errors. The staged change in `examples/safe` passes with 2 rollback notes and no suppressions.',
+    ],
+    limit: 'I used the same sample to tune the rules and review the results. It does not predict false positives in other projects or measure missed risks. The CLI checks files without connecting to a database. The PGlite experiments used one session. I did not measure lock contention on a full server.',
   },
   'photon-trail': {
     name: 'Photon Trail',
@@ -32,9 +36,13 @@ const catalog = {
     demo: { label: 'Reconcile a statement', href: '/labs/photon-trail/' },
     alt: 'Receipt CP-276 and two Counterform Press charges for $54.70, a day apart.',
     problem: 'Counterform Press charged $54.70 twice. The statement date makes the October 28 charge look like the better match, but the receipt describes the October 27 proof run.',
-    challenge: 'Bank records can change after a person has reviewed them. The dashboard carries a manual category from a pending charge to the posted one when Plaid links the two. The separate receipt demo lets you reject the highest ranked suggestion.',
-    proof: 'Open the Counterform review, confirm NL-103 for receipt CP-276, then replay the import. Check that the match still points to October 27.',
-    limit: 'The studio uses sample data saved in this tab. It never reads linked accounts or writes receipt matches to the dashboard database.',
+    challenge: 'A bank can change a charge after someone confirms a match. If the bank withdraws the charge, changes its amount or currency, or shifts the date by more than three days, Photon Trail automatically reopens the match as `needs_review`.',
+    proof: [
+      'The dashboard imports receipts from CSV and exports discrepancies as CSV. Postgres stores receipts, decisions and their history in `receipts`, `matches` and `match_events`. Each receipt and charge can have only one active match.',
+      'Bank changes, reopened matches, audit events and the sync cursor commit in one transaction. A stale sync saves nothing.',
+      'All 75 tests passed. The webhook checks Plaid’s ES256 signature and the SHA256 digest of the original request body. After three sync conflicts it returns HTTP 503 so Plaid can retry.',
+    ],
+    limit: 'The browser studio uses sample data in this tab. It cannot access linked accounts or save matches to Postgres. In the Counterform review, confirm `NL-103` for `CP-276` and replay the import to check the October 27 match.',
   },
   'ephemeris-digest': {
     name: 'Ephemeris Digest',
@@ -44,9 +52,13 @@ const catalog = {
     demo: { label: 'Inspect the correction', href: '/labs/cosmic-digest/#model/north-hold/reversed' },
     alt: 'A release at 06:05 and a hold at 09:20. The quoted release passes the quote check but misses the correction.',
     problem: 'At 06:05 the observatory cleared a camera calibration for release. At 09:20 operations put it on hold. A briefing can quote the first report perfectly and still tell readers the wrong thing.',
-    challenge: 'The service groups repeat coverage before preparing an email. It checks a quote against the cited article, then saves the prepared message and its delivery key together so a retry can reuse both.',
-    proof: 'Switch between ranked and reverse order for the north camera packet. Compare the selected source with the later hold. Across 24 recorded responses, 13 passed the quote check and only 6 also passed the editorial rubric.',
-    limit: 'An exact quote does not prove that a claim is current. The lab replays fictional reports and saved responses. It sends no email.',
+    challenge: 'A publisher can correct a notice at the same URL without changing the headline or date. The service compares the visible title and summary with the last review. A text change gets a new delivery identity. Formatting alone does not.',
+    proof: [
+      'One outbox coordinator handles initial sends and retries. If the provider response is lost, it reuses the saved encrypted message and key for up to 24 hours after preparation.',
+      'An expired entry pauses later digests. Operators can check `--inspect-outbox`, verify the provider record and use `--resolve-expired` to close the entry without sending again.',
+      'All 161 tests passed. In an offline run, the service skipped a blocked story clustered with a newer version and sent the unrelated news.',
+    ],
+    limit: 'Provider acceptance does not confirm delivery. The lab replays fictional reports and sends no email. Of 24 recorded responses, 13 passed the quote check and only 6 also passed the editorial rubric.',
   },
   'lmms-nebula': {
     name: 'LMMS-Nebula',
@@ -93,7 +105,10 @@ const catalog = {
     alt: 'The player and landscape near the curved horizon in Minnen.',
     problem: 'I wanted the ground to roll toward the player while movement and collision still work on a flat map.',
     challenge: 'The ground shader wraps the map around a cylinder. The camera has to put the base of each upright sprite on that same curve and hide it as it passes the horizon.',
-    proof: 'Run `lime test mac -Dskipmenu` and press `C` to compare the curved and flat views. Use `1` and `2` to change the radius as you walk.',
+    proof: [
+      'In `tools/parallax-check/`, all 24 anchors projected by the sprite camera landed within 0.5 px of the positions rendered by `LogGroundShader`. Headless Chrome ran WebGL in software with SwiftShader, not hardware GPU drivers.',
+      'Run `lime test mac -Dskipmenu` and press `C` to compare the curved and flat views. Use `1` and `2` to change the radius as you walk.',
+    ],
     limit: 'This is a playable camera and movement prototype. The scenery is temporary and the story is unfinished.',
   },
   'schedule-rehearsal': {

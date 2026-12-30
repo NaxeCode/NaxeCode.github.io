@@ -17,7 +17,7 @@ For the production export, run `npm run build` and serve the resulting `out/` fo
 
 The [project catalog](lib/project-index.ts) holds the descriptions, demos and source links. [Previous URLs](app/projects/%5Bslug%5D/slugs.ts) point straight to the current pages. The [global styles](app/globals.css) set the palette. The site hosts Geist and Geist Mono locally.
 
-To refresh the migration explorer, run `node scripts/record-efvet.mjs RECORDINGS_DIRECTORY` with the JSON results, source files and explanation from the same run.
+To refresh the migration explorer, run `node scripts/record-efvet.mjs RECORDINGS_DIRECTORY` with `version.txt` from `efvet --version`, the JSON results, source files and explanation from the same run.
 
 The Pages workflow publishes changes merged into the default branch. [Live portfolio](https://naxe.dev/) · [MIT license](LICENSE)
 
