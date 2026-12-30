@@ -16,7 +16,7 @@
     "year": "2026",
     "featured": true,
     "github": "https://github.com/NaxeCode/efvet",
-    "sourcePublished": false,
+    "thumbnail": "/og.png",
     "stack": {
       "backend": [".NET 10 (C#)", "Roslyn (Microsoft.CodeAnalysis.CSharp)", "xUnit"],
       "tools": ["GitHub Actions", "SARIF 2.1.0", "NuGet Tool"]
