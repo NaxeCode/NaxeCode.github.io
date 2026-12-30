@@ -1,5 +1,5 @@
 {
-  "upstream": "https://github.com/NaxeCode/feedbrief/tree/3a0946929ee07a664729b5264a802c46a8ab3c1a/tools/BriefingLab",
+  "upstream": "https://github.com/NaxeCode/ephemeris-digest/tree/3a0946929ee07a664729b5264a802c46a8ab3c1a/tools/BriefingLab",
   "modifications": "The portfolio adds navigation and its stylesheet to index.html.",
   "license": "UPSTREAM-LICENSE.txt",
   "sourceSha256": {

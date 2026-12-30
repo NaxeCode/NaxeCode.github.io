@@ -1,5 +1,5 @@
 {
-  "upstream": "https://github.com/NaxeCode/clearledger/tree/c60e105b9428dbe5545f5f15bad047553b163d1f/app/demo",
+  "upstream": "https://github.com/NaxeCode/Photon-Trail/tree/c60e105b9428dbe5545f5f15bad047553b163d1f/app/demo",
   "modifications": "The portfolio adds navigation and its stylesheet to index.html.",
   "license": "UPSTREAM-LICENSE.txt",
   "sourceSha256": {

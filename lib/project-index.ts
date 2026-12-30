@@ -28,7 +28,7 @@ const catalog = {
     name: 'Photon Trail',
     summary: 'Match a receipt to the right charge when the merchant and amount are identical.',
     stack: 'TypeScript · Plaid · PostgreSQL',
-    repo: 'clearledger',
+    repo: 'Photon-Trail',
     demo: { label: 'Reconcile a statement', href: '/labs/photon-trail/' },
     alt: 'Receipt CP-276 and two Counterform Press charges for $54.70, a day apart.',
     problem: 'Counterform Press charged $54.70 twice. The statement date makes the October 28 charge look like the better match, but the receipt describes the October 27 proof run.',
@@ -40,7 +40,7 @@ const catalog = {
     name: 'Ephemeris Digest',
     summary: 'Check an RSS briefing against its sources, including the correction that came later.',
     stack: 'C# · .NET 10 · Resend',
-    repo: 'feedbrief',
+    repo: 'ephemeris-digest',
     demo: { label: 'Inspect the correction', href: '/labs/cosmic-digest/#model/north-hold/reversed' },
     alt: 'A release at 06:05 and a hold at 09:20. The quoted release passes the quote check but misses the correction.',
     problem: 'At 06:05 the observatory cleared a camera calibration for release. At 09:20 operations put it on hold. A briefing can quote the first report perfectly and still tell readers the wrong thing.',
@@ -60,13 +60,13 @@ const catalog = {
     proof: 'Select the first Glass lead note, change D5 to F5 and play the loop. Export the project and reopen it in LMMS to inspect the notes across all four tracks.',
     limit: 'The browser uses its own synthesizer. It cannot run desktop plugins or reproduce their sound exactly.',
   },
-  'sidereal-shelf': {
-    name: 'Sidereal Shelf',
+  'cosmic-watchlist': {
+    name: 'Cosmic Watchlist',
     summary: 'Keep track of what you watch, play, and read. Filter your collection by type or status.',
     stack: 'TypeScript · Next.js · PostgreSQL',
-    repo: 'watchlog',
+    repo: 'Cosmic-Watchlist',
     demo: { label: 'Explore the sample', href: 'https://watchlist.naxe.dev/demo' },
-    alt: 'A filtered collection in the Sidereal Shelf sample library.',
+    alt: 'A filtered collection in the Cosmic Watchlist sample library.',
     problem: 'I want one place to find the books I started and the games I finished. My notes on those titles should stay private even when I share my collection.',
     challenge: 'The dashboard keeps filters in its URL. The public page makes a separate database query that excludes notes and tags before any data reaches the visitor’s browser.',
     proof: 'Open the sample, choose a media type and narrow the results by status. Copy the filtered URL into a new tab and compare the titles.',
@@ -146,6 +146,6 @@ const catalog = {
 export type Slug = keyof typeof catalog;
 export const projects: Record<Slug, Project> = catalog;
 export const featured = ['photon-trail', 'ephemeris-digest'] as const;
-export const supporting = ['lmms-nebula', 'sidereal-shelf', 'activitymux'] as const;
+export const supporting = ['lmms-nebula', 'cosmic-watchlist', 'activitymux'] as const;
 export const gallery = ['efvet', ...featured, ...supporting, 'minnen', 'schedule-rehearsal'] as const;
 export const experiments = ['shallow-water', 'rigid-body'] as const;
